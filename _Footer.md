@@ -1,1 +1,1 @@
-Wiki Extension of Gen24 Ladesteuerung designed by Wiggal to support his project.
+Wiki Extension for Wiggal's Gen24 Ladesteuerung designed by killwack to support his great project
