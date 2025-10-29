@@ -1,4 +1,6 @@
-# Inhaltsverzeichnis
+![alt](url)# Inhaltsverzeichnis
+***
+
 - [Einleitung ](#einleitung)
 - [Welche Themen umfasst diese Anleitung:](#welche-themen-umfasst-diese-anleitung-)
 - [Nötige Vorbereitungen](#n-tige-vorbereitungen)
@@ -71,8 +73,8 @@ Virtuelle Grafkkarte: QFX (best)
 Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auch aus (intel, realtek ...))
 *) Die vmdisk Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
 
-
-[Screenshot hier einfügen]
+TTTTTTTTTTTTTTTTTTTTTT
+Pasted image 20251020105504.png
 
 VMDISK Format: qcow2 *) Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Ausgangsbasis zur VMDISK Erstellung, Mit qcow2 wird realer HDD Space eingespart, mit leicht weniger I/O Performance was aber beim Gen24 sicher nicht ins Gewicht fällt.
 
@@ -510,3 +512,5 @@ Einrichtung & Neustart des SMB Daemons
 
 Status Abfrage SAMBA
 5)  systemctl status smbd
+> 
+***
