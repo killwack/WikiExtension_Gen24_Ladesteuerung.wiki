@@ -1,5 +1,5 @@
 Inhaltsverzeichnis:
 
-[[Wiki Page Name]]
+[[Gen24 LinuxVM (Installationsanleitung als Virtuelle Maschine)]]
 
 
