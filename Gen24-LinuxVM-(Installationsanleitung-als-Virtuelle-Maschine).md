@@ -1,4 +1,4 @@
-![alt](url)# Inhaltsverzeichnis
+# Inhaltsverzeichnis
 ***
 
 - [Einleitung ](#einleitung)
