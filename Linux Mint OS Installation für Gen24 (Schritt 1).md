@@ -1,5 +1,5 @@
 <!-- markdownlint-disable -->
-AUTOGENERATE TOC: NO
+<!-- AUTOGENERATE TOC: NO -->
 <!-- markdownlint-enable -->
 <!-- markdownlint-disable -->
 <!-- TOC START -->
