@@ -1,4 +1,9 @@
 
+Version 0.2
+OPTIMIERUNG: Aufteilung nach Themengebiet (OS Installation & Gen24 Installation) 
+
+![Bild](images/Pasted_image_20251030132551.png)
+
 -------------------------------------------------
 Initiale Version  0.1
 
