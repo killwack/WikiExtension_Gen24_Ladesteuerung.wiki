@@ -2,7 +2,7 @@
 -------------------------------------------------
 Initiale Version  0.1
 
-- Erstellung der ersten Anleitung für Gen24 unter Linux Mint
+- Erstellung der ersten Schritt für Schritt Anleitung für Gen24 unter Linux Mint mit Screenshots
 - Obsidian als lokaler Markdown-Editor eingerichtet, da der Editor von Github viel zu limitiert und nicht intuitiv nutzbar ist.
 - Script Erstellung für Obsidian / Github Repo Automatic-Sync über Windows PowerShell
 	- Github Wiki Markdown Datei Synchronisation
