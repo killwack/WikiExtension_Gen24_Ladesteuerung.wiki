@@ -1,16 +1,3 @@
-<!-- markdownlint-disable -->
-<!-- AUTOGENERATE TOC: NO -->
-<!-- markdownlint-enable -->
-<!-- markdownlint-disable -->
-<!-- markdownlint-disable -->
-<!-- TOC START -->
-<!-- NO TOC -->
-<!-- TOC END -->
-<!-- markdownlint-enable -->
-
-<!-- markdownlint-enable -->
-
-
 # TEST TOC
 Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
 # TEST TOC
