@@ -1,12 +1,15 @@
 <!-- markdownlint-disable -->
-<!-- AUTOGENERATE TOC: NO -->
+<!-- AUTOGENERATE TOC: YES-->
 <!-- markdownlint-enable -->
+<!-- markdownlint-disable -->
 <!-- markdownlint-disable -->
 <!-- markdownlint-disable -->
 <!-- markdownlint-disable -->
 <!-- TOC START -->
 <!-- NO TOC -->
 <!-- TOC END -->
+<!-- markdownlint-enable -->
+
 <!-- markdownlint-enable -->
 
 <!-- markdownlint-enable -->
