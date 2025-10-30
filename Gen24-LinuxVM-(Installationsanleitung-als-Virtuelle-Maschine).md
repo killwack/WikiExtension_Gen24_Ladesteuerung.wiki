@@ -72,10 +72,10 @@ Virtuelle Grafkkarte: QFX (best)
 Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auch aus (intel, realtek ...))
 *) Die vmdisk Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
 
-![Bild](images/Pasted image 20251030085025.png)
-## -------- TEST SYNC  7 - TEST UPDATE "7"
+![Bild](images/Pasted_image_20251030085635.png)
+## -------- TEST SYNC  8 - TEST UPDATE "8"
 
-![Bild](images/Pasted image 20251030085043.png)
+![Bild](images/Pasted_image_20251030085649.png)
 
 VMDISK Format: qcow2 *) Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Ausgangsbasis zur VMDISK Erstellung, Mit qcow2 wird realer HDD Space eingespart, mit leicht weniger I/O Performance was aber beim Gen24 sicher nicht ins Gewicht fällt.
 
