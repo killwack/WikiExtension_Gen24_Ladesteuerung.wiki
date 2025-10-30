@@ -17,12 +17,11 @@
 - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0-38-7-auf-0-38-8)
 # Einleitung
 
-Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh script.
+Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.
 
 Es soll u.a. auch Einsteigern die leichtere Möglichkeit geben, die Installation der von Wiggal entwickelten "GEN24 Ladesteuerung" einfacher zu meistern.
 
-Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in Schritt 1
-[[Linux Mint OS Installation für Gen24 (Schritt 1)]] nachgelesen werden.
+Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem separaten Wiki Eintrag unter Schritt 1: [[Linux Mint OS Installation für Gen24 (Schritt 1)]] nachgelesen werden.
 # Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script":
 
 In Github von Gen24 können wir das Installation-Script von Wiggal herunter laden. 
@@ -50,17 +49,17 @@ Was macht das Installation Script "install_gen24.sh"
 * prüft die Umgebung, zur Installation nötige Berechtigungen uvm.
 * legt den GEN24 User samt dem GEN24 Homeverzeichnis an
 * ladet und installiert den Gen24 Code aus github (derzeit immer das **Main Repository**)
-* konfiguriert und aktiviert die crontab Einstellungen im GEN24 User, welche die einzelnen Gen24 scripte zeitlich über contab gesteuert, zyklisch aufrufen.
+* konfiguriert und aktiviert die crontab Einstellungen im GEN24 User, welche die einzelnen Gen24 Scripta zeitlich über contab gesteuert, zyklisch aufrufen.
 #### Optional: Anpassung der GEN24 Installationsvariablen:
 
-USERNAME="gen24"  %% eigener User Name & Berechtigung für Gen24 %%
-PASSWORD="gen24" %% User Passwort für "gen24" %% *) Das default passwort sollte unbedingt geändert werden* 
-HOMEDIR="/home/gen24"  %% Gen24 User Homeverzeichnis %%
-SHELL="/bin/bash" %% Shell Type sollte nicht geändert werden %%
-REPO_URL="https://github.com/wiggal/GEN24_Ladesteuerung.git"  %% Repository sollte nicht geändert werden %%
-REPO_DIR="/home/GEN24" %%Installationsverzeichnis vom GEN24 Code (Default Pfad)%%
+* **USERNAME="gen24"**  eigener User Name & Berechtigung für Gen24
+* **PASSWORD="gen24"** User Passwort für "gen24", wobei fas default passwort unbedingt geändert werden sollte
+* **HOMEDIR="/home/gen24"**  Gen24 User Homeverzeichnis
+* **SHELL="/bin/bash"** Shell Type sollte nicht geändert werden
+* **REPO_URL**="https://github.com/wiggal/GEN24_Ladesteuerung.git"  Repository sollte nicht geändert werden
+* **REPO_DIR="/home/GEN24"** Installationsverzeichnis vom GEN24 Code (Default Pfad)
 
-HINWEIS: **Ich habe das DEFAULT passwort** für den User gen24 geändert, und alle sonstigen Einstellungen von Wiggal  bei den obigen Default Werten belassen.
+*HINWEIS:* Ich habe das DEFAULT Passwort für den User gen24 geändert, und alle sonstigen Einstellungen von Wiggal bei den obigen Default Werten belassen.
 
 Nun die gewünschten Parameter im Installation script anpassen und in Nano abspeichern **(STRG+X und danach die Änderungen mit Ja beantworten**)
 
@@ -104,13 +103,12 @@ Im Menü Reiter "config" können wir auch gleich prüfen, welche Version install
 (aus dem "Main Repository")
 ## Nun prüfen wir die angelegten Cronjobs im user gen24
 
-Wechsel auf user gen24 mit ```su - gen24```
-
-Anzeige der vorinstallierten  jobs mit ```crontab -l```
+* Wechsel auf user gen24 mit ```su - gen24```
+* Anzeige der vorinstallierten  jobs mit ```crontab -l```
 
 ![Bild](images/Pasted_image_20251030102201.png)
 
-Hinweis: Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
+*Hinweis:* Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
 
 ```crontab -e```  
 # Anpassung der Web GUI & Gen24 Konfiguration
@@ -127,15 +125,11 @@ Alle Konfigurationsdateien liegen immer im Unterverzeichnis CONFIG von Gen24
 ![Bild](images/Pasted_image_20251030102214.png)
 ## Kurzbeschreibung der wichtigsten "INI" Dateien:
 
-**weather:** Konfiguration der Wetterdaten Abfrage & Quellen 
-
-**charge:** Konfiguration des Lade & Entladeverhaltens 
-
-**default:** Konfiguration der wichtigsten Umgebungsparameter zur WS Ansteuerung 
-
-**dynprice:** Konfiguration der dynamischen Strompreise & Anfrage Quellen 
-
-**winter:** spezielle, zeitabhängige Konfiguration (z.b: nur gültig in Wintermonaten) 
+* ***weather:** Konfiguration der Wetterdaten Abfrage & Quellen 
+* ***charge:** Konfiguration des Lade & Entladeverhaltens 
+* ***default:** Konfiguration der wichtigsten Umgebungsparameter zur WS Ansteuerung 
+* ***dynprice:** Konfiguration der dynamischen Strompreise & Anfrage Quellen 
+* ***winter:** spezielle, zeitabhängige Konfiguration (z.b: nur gültig in Wintermonaten) 
 
 Hinweis: Auf die einzelnen Konfigurationsparameter wird hier nicht genauer eingegangen. Weitere Details sind im GEN24 Github (WIKI, Dokumentation) zu finden.
 ## Konfiguration der WEBGUI über config.php
@@ -144,15 +138,10 @@ Nun sollten wir noch Anpassungen der WEBGUI vornehmen, welche die Anzeigeparamet
 
 Die wichtigsten Parameter im config.php, welches im Unterverzeichnis "html" liegt sind:
 
-$PV_Leistung_KWp = 11.4; 
->Bitte hier die korrekte PV Leistung eintragen. In meinem Fall 7.12  
-
-$Faktor_PVLeistung_Prognose = 1.00;
-
-$Diagrammgrenze = 25000;
-
-$passwd_configedit = "0815";
->Das "Default Passwort" sollte auf einen anderen PIN geändert werden
+* $PV_Leistung_KWp = 11.4; Bitte hier die korrekte PV Leistung eintragen. In meinem Fall 7.12  
+* $Faktor_PVLeistung_Prognose = 1.00;
+* $Diagrammgrenze = 25000;
+* $passwd_configedit = "0815" Das "Default Passwort" sollte auf einen anderen PIN geändert werden
 
 ![Bild](images/Pasted_image_20251030102225.png)
 
