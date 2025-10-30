@@ -1,8 +1,12 @@
+<!-- markdownlint-disable -->
 <!-- TOC START -->
 <!-- NO TOC -->
 <!-- TOC END -->
+<!-- markdownlint-enable -->
 
-<!-- NO TOC -->
+<!-- markdownlint-disable -->
+<!-- NO TOC: This file should not generate a Table of Contents -->
+<!-- markdownlint-enable -->
 
 Version 0.2
 OPTIMIERUNG: Aufteilung nach Themengebiet (OS Installation & Gen24 Installation) 
