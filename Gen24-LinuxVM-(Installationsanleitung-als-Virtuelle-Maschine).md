@@ -73,9 +73,7 @@ Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auc
 *) Die vmdisk Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
 
 BILD 1
-
-![Bild](images/Pasted_image_20251030091646.png)
-## -------- TEST SYNC  12 - TEST UPDATE "12" 
+# -------- TEST SYNC  13 - TEST UPDATE "13" 
 
 BILD 2
 ![Bild](images/Pasted_image_20251030100957.png)
