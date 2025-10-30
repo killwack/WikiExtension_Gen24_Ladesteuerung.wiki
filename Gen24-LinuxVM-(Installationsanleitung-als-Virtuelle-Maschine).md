@@ -72,13 +72,7 @@ Virtuelle Grafkkarte: QFX (best)
 Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auch aus (intel, realtek ...))
 *) Die vmdisk Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
 
-BILD 1
-# -------- TEST SYNC  13 - TEST UPDATE "13" 
-
-BILD 2
-![Bild](images/Pasted_image_20251030100957.png)
-
-BILD 3
+![Bild](images/Pasted_image_20251030101613.png)
 
 VMDISK Format: qcow2 *) Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Ausgangsbasis zur VMDISK Erstellung, Mit qcow2 wird realer HDD Space eingespart, mit leicht weniger I/O Performance was aber beim Gen24 sicher nicht ins Gewicht fällt.
 
@@ -116,47 +110,48 @@ Beispiel: "linuxmint-22.2-cinnamon-64bit.iso"
 
 2) VM einrichten, und dann von er Linux Mint ISO Datei "linuxmint-22.2-cinnamon-64bit.iso" booten
 3) Danach erscheint das Boot Menü, und hier den default Vorschlag starten
-4) [Screenshot hier einfügen]
-5) Da von dem ISO Image gestartet wurde, nun die Linux Mint Installation darüber starten, indem man auf das "Install Linux Mint" Icon klickt.
-[Screenshot hier einfügen]	
+![Bild](images/Pasted_image_20251030101640.png)
+4) Da von dem ISO Image gestartet wurde, nun die Linux Mint Installation darüber starten, indem man auf das "Install Linux Mint" Icon klickt.
+![Bild](images/Pasted_image_20251030101649.png)
 
-6) Danach erscheint das Install Menüe, und dabei die gewünschte Sprache auswählen[Screenshot hier einfügen]
-7) Gewünschtes Keyboard Layout auswählen[Screenshot hier einfügen]
-8) Multimedia Codes Treiber Installationauswählen, oder die Installation der Treiber offen lassen [Screenshot hier einfügen]
-9) Es kommt nun die Frage der Disk Installation. In Falle einer neuen Installation reicht das default Setup, wo der gesamt verfügbare HDD space formatieren wird (die 64GB der VMDISK) 
-[Screenshot hier einfügen]
+5) Danach erscheint das Install Menüe, und dabei die gewünschte Sprache auswählen
+![Bild](images/Pasted_image_20251030101701.png)
+6) Gewünschtes Keyboard Layout auswählen
+![Bild](images/Pasted_image_20251030101713.png)
+7) Multimedia Codes Treiber Installationauswählen, oder die Installation der Treiber offen lassen
+![Bild](images/Pasted_image_20251030101727.png)
+8) Es kommt nun die Frage der Disk Installation. In Falle einer neuen Installation reicht das default Setup, wo der gesamt verfügbare HDD space formatieren wird (die 64GB der VMDISK) 
+![Bild](images/Pasted_image_20251030101737.png)
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101742.png)
 12) Nun die Lokation auswählen. In meinem Fall ist dies Wien
-
-[Screenshot hier einfügen]
-12) Nun die User Login Daten festlegen. 
-
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101751.png)
+13) Nun die User Login Daten festlegen. 
+![Bild](images/Pasted_image_20251030101759.png)
 
 TIP: Mit anklicken von "Log in automatically" erfolgt der automatische Log In als pvadmin beim Booten des PCs / der VM. Hie wähle ich jene Methode, wo die Passwort Eingabe zum Login gefordert wird. (=bessere Sicherheit vor unbefugtem Zugriff)
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101806.png)
 
 Nun wird Linux Mint installiert, und rebootet danach:
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101817.png)
 
 Nun erfolgt die Installation, wobei abhängig vom HW / VM Setup die Installationsdauer sehr unterschiedlich sein kann.
 
-Mach dem Abschluss der Installation den PC über "Restart Now" neu starten:
-[Screenshot hier einfügen]
+Nach dem Abschluss der Installation den PC über "Restart Now" neu starten:
+![Bild](images/Pasted_image_20251030101832.png)
 
 Hinweis: Sollte in der VM die ISO Datei in der Boot Reihenfolge vor dem VMDISK Boot Up priorisiert sein, ist diese Bootreihenfolge nun auf die VMDISK umzustellen.
 
 Darauf wird auch beim Reboot hingewiesen:
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101840.png)
 
 Nach dem Neustart ist Linux Mint bereit, für die nächsten Schritte der "GEN24" Vorbereitung & Installation" Der Login erfolgt mit dem während der Installation definierten "pvadmin" Passworts 
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101846.png)
 
 Nun erscheint der Welcome Screen, welchen wir erstmals wegklicken können
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101851.png)
 
 # Linux Mint - Optimierung für Gen24 Ladesteuerung
 
@@ -172,27 +167,27 @@ Als DNS Server verwende ich 1.1.1.1 (Cloudflare) wie als Backup 8.8.8.8 (Google)
 
 Hier nun die Anleitungsschritte zur Einrichtung der statischen IP (ohne statische DHCP Vergabe)
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101900.png)
 Nun die Konfiguration des "wired" Ports auf die gewünschte statische IP Adresse (hier 10.10.10.6) einstellen.
 
-[Screenshot hier einfügen]
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101906.png)
+![Bild](images/Pasted_image_20251030101912.png)
 * IP Adresse, Gateway wie Subnet Mask einfügen, 
 * danach noch den DNS Server händisch eintragen (hier 1.1.1.1) und mit "+" den alternativen DNS Server eintragen (hier 8.8.8.8)
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101919.png)
 
 Nun mit APPLY bestätigen und die Linux VM erneut neu starten mit
 sudo reboot
 
 Nach dem Neustart sollte die neue statische IP ersichtlich sein. Über befehl 
 ifconfig -a 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101925.png)
 
 Aus einem anderen Windows oder Linux Client kann nun die Erreichbarkeit mit Ping geprüft werden:
 ping 10.10.10.6
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101932.png)
 ## SSH Zugriff aktivieren
 
 Damit wir die kommende Installation besser handhaben können, empfiehlt es sich einen SSH Zugang einzurichten, um danach über ein Terminal Programm (siehe putty) direkt die Installation fortsetzen zu können. Das erleichtert die nachfolgende Installation über "COPY & PASTE" der kommenden Befehle. So öffnen wir nun das Terminal direkt in Linux Mint, um SSH einzurichten:
@@ -209,12 +204,12 @@ sudo reboot
 
 Danach kann im bevorzugten Terminal Programm über ssh auf die Linux Mint installation zugegriffen werden. (bei mir ssh auf die IP Adresse "10.10.10.6"). Login per User: pvadmin + dem passwort:
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101940.png)
 ## Linux Mint OS Update
 
 Nun das OS auf den letzten Stand bringen. Dies mit den Befehlen im Terminal oder per "Update Manager" welcher bei neuen Updates rechts unten im Desktop erscheint
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101947.png)
 
 sudo apt update
 sudo apt upgrade
@@ -255,7 +250,7 @@ cd
 und prüfen dies über
 pwd
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030101958.png)
 
 Danach legen wir eine .xsession datei an, und ändern die Berechtigung dafür über
 
@@ -275,13 +270,13 @@ Es funktioniert nur, wenn man im LogIN Screen bleibt:
 ### Testen der RDP Erreichbarkeit:
 
 In Windows den RDP aufrufen: Darin die IP Adresse eintragen. 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102008.png)
 
 Bestätigen mit Ja, eventuell gleich eine erneute Anfrage unterbinden
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102017.png)
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102021.png)
 
 Danach kann auf den LinuxMint VM per RDP zugegriffen werden.
 
@@ -293,24 +288,24 @@ Vorteil: Sollte die GEN24 Installation nicht klappen, kann einfach von vorne beg
 
 Dazu rufen wir die "Timeshift" APP direkt in Linux Mint auf, und geben das pvadmin passwort ein
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102029.png)
 
 Nun einfach einen Snapshot über den "CREATE" Menübutton  starten..
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102033.png)
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102037.png)
 
 Sobald dieser Abgeschlossen ist, kann noch ein Kommentar eingefügt werden, um die Sicherung zu beschreiben.
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102045.png)
 HINWEIS: Sollte etwas nun schief laufen, kann zu dem jetzigen Zustand retour gewechselt werden, indem man Timeshift aufruft und im MENÜ den "RESTORE" Prozess startet. 
 
 Auch kann über "SCHEDULER" eine tägliche Sicherung eingerichtet werden. Besonders hilfreich für die GEN24 Datenbanken, welche über die Zeit wichtige Performance Daten der PV Benützung, beinhalten. (PV Historie; PV Auslastung usw..)
 
 Dies über "Settings / SCHEDULER"
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102050.png)
 
 # Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script":
 
@@ -322,9 +317,9 @@ https://github.com/wiggal/GEN24_Ladesteuerung
 
 Danach laden wir uns das aktuellste install_gen24.sh script (Main Repository empfohlen) herunter, indem wir auf das install_gen24.sh file im Github Repository klicken, und es mit "download raw file" in Linux Mint herunter laden.
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102100.png)
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102105.png)
 
 Danach sollte es im home user Verzeichnis vom Admin User "pvadmin" unter "Downloads" verfügbar sein.
 
@@ -332,7 +327,7 @@ Danach sollte es im home user Verzeichnis vom Admin User "pvadmin" unter "Downlo
 
 Wenn man den im Skript vordefinierten "gen24" USER, dessen Passwort ändern möchte, ist dies vor dem Script start noch über den nano editor anzupassen.
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102112.png)
 
 Was macht das Installation Script "install_gen24.sh"
 
@@ -360,34 +355,34 @@ chmod 755 ./install_gen24.sh
 
 Danach das script mit ./install_gen24.sh starten und die Angaben im script folgen
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102123.png)
 
 Nun werden die entsprechenden Python / PHP Pakete aus Debian / Ubuntu (bei Linux Mint) oder alternativen Linux Derivaten heruntergeladen. 
 
 Nachdem die Pakete installiert wurden wird das gewünschte Home Verzeichnis abgefragt: 
 Hier empfiehlt es sich den Standard Vorschlag zu belassen: (Für /home/GEN24 **mit "n" beantworten**)
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102129.png)
 
 Nun wird die IP Adresse wie das "customer" passwort des Fonius WS abgefragt. 
 * Im meinem Beispiel wäre die Fronius IP Adresse: 10.10.10.230.
 * Nun ebenfalls das "Customer" Passwort (nicht das Techniker! Passwort) eingeben
 
 Nachdem die Angaben vervollständigt wurden, kommt die letzte Abfrage zur Installation der Gen24 python scripte welche danach über die Einträge im contab time scheduler aufgerufen werden, und unter dem nun generierten Linux user "gen24" laufen.
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102135.png)
 
 Der erfolgreiche Abschluss der Installation wird danach angezeigt.
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102139.png)
 
 # Erster Zugriff auf die GEN24 Ladesteuerung WEBGUI:
 
 Gehen wir direkt auf die IP Adresse des oben eingerichteten GEN24 Clients (bei mir http://10.10.10.6) sollte der Apache2 Server bereits erreichbar sein, und die Default Page anzeigen:
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102144.png)
 
  Erweitern wir die Adresse um den Port 2424, erscheint erstmals die GEN24 WEBGUI:
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102148.png)
 
 Im Menü Reiter "config" können wir auch gleich prüfen, welche Version installiert wurde. 
 (aus dem "Main Repository")
@@ -399,7 +394,7 @@ su - gen24
 Anteige der vorinstallierten  jobs mit
 crontab -l
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102201.png)
 
 Hinweis: Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
 crontab -e  
@@ -416,7 +411,7 @@ Damit die lokale, individuelle Konfiguration leicht nachgezogen werden kann, und
 
 Alle Konfigurationsdateien liegen immer im Unterverzeichnis CONFIG von Gen24
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102214.png)
 ## Kurzbeschreibung der wichtigsten "INI" Dateien:
 
 **weather:** Konfiguration der Wetterdaten Abfrage & Quellen
@@ -436,7 +431,7 @@ $PV_Leistung_KWp = 11.4;  %% Bitte hier die korrekte PV Leistung eintragen. In m
 $Diagrammgrenze = 25000;
 $passwd_configedit = "0815"; *) Das "Default Passwort" sollte auf einen anderen PIN geändert werden
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102225.png)
 
 -------------------------
 
@@ -472,11 +467,11 @@ Tipp: Dateien die zukünftig nicht mehr überschieben werden sollen (z.B. weathe
 1) Wechsel in das Gen24 Verzeichnis.
 2) Prüfen der aktuellen Version mit git status  (v.0.38.7)
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102240.png)
 
 3) "Aus-checken" in die gewünschte Version 0.38.8
 
-[Screenshot hier einfügen]
+![Bild](images/Pasted_image_20251030102244.png)
 
 4) Update des Codes mit 
 git pull
