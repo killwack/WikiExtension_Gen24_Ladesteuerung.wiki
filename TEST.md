@@ -1,6 +1,5 @@
 ﻿<!-- markdownlint-disable -->
 <!-- AUTOGENERATE TOC: YES -->
-<!-- markdownlint-enable -->
 <!-- markdownlint-disable -->
 <!-- TOC START -->
 ## Inhaltsverzeichnis
@@ -9,6 +8,10 @@
 - [TEST TOC 3](#test-toc-3)
 - [TEST TOC 4](#test-toc-4)
 <!-- TOC END -->
+<!-- markdownlint-enable -->
+
+<!-- markdownlint-enable -->
+<!-- markdownlint-disable -->
 <!-- markdownlint-enable -->
 
 <!-- markdownlint-disable -->
