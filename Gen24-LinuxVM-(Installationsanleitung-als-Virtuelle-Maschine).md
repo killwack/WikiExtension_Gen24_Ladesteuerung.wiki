@@ -78,12 +78,7 @@ BILD 1
 ## -------- TEST SYNC  12 - TEST UPDATE "12" 
 
 BILD 2
-
-!Bild
-
 BILD 3
-!Bild
-
 
 VMDISK Format: qcow2 *) Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Ausgangsbasis zur VMDISK Erstellung, Mit qcow2 wird realer HDD Space eingespart, mit leicht weniger I/O Performance was aber beim Gen24 sicher nicht ins Gewicht fällt.
 
@@ -443,7 +438,6 @@ $passwd_configedit = "0815"; *) Das "Default Passwort" sollte auf einen anderen 
 
 [Screenshot hier einfügen]
 
-
 -------------------------
 
 TIPPS & TRICKS:
@@ -522,3 +516,5 @@ Status Abfrage SAMBA
 5)  systemctl status smbd
 > 
 ***
+
+
