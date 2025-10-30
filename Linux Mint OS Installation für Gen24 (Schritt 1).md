@@ -1,4 +1,4 @@
-# Inhaltsverzeichnis
+# Inhaltsverzeichnis Linux Mint Installation
 ***
 
 - [Einleitung ](#einleitung)
@@ -16,20 +16,7 @@
   - [Remote Desktop Installation für Windows RDP Zugriff (optional)](#remote-desktop-installation-f-r-windows-rdp-zugriff-optional-)
     - [Testen der RDP Erreichbarkeit:](#testen-der-rdp-erreichbarkeit-)
   - [Backup & RESTORE per TimeShift APPLIKATION](#backup-restore-per-timeshift-applikation)
-- [Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script":](#installation-der-gen24-ladesteuerung-per-gen24-installation-script-)
-  - [Nötige Individualisierung (Gen24 User; Passwort ...)](#n-tige-individualisierung-gen24-user-passwort-)
-    - [# Optional: Anpassung der GEN24 Installationsvariablen:](#-optional-anpassung-der-gen24-installationsvariablen-)
-- [Erster Zugriff auf die GEN24 Ladesteuerung WEBGUI:](#erster-zugriff-auf-die-gen24-ladesteuerung-webgui-)
-  - [Nun prüfen wir die angelegten Cronjobs im user gen24](#nun-pr-fen-wir-die-angelegten-cronjobs-im-user-gen24)
-- [Anpassung der Web GUI & Gen24 Konfiguration](#anpassung-der-web-gui-gen24-konfiguration)
-  - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
-  - [Kurzbeschreibung der wichtigsten "INI" Dateien:](#kurzbeschreibung-der-wichtigsten-ini-dateien-)
-  - [Konfiguration der WEBGUI über config.php](#konfiguration-der-webgui-ber-config-php)
-- [Install Script & GITHUB Update Tipps:](#install-script-github-update-tipps-)
-  - [MAIN RELEASE (Update über Install Script)](#main-release-update-ber-install-script-)
-- [Minor oder Beta RELEASE Update (per git befehl)](#minor-oder-beta-release-update-per-git-befehl-)
-- [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0-38-7-auf-0-38-8)
-- [DRAFT!: SAMBA Share für einfachen GEN24 Zugriff einrichten](#draft-samba-share-f-r-einfachen-gen24-zugriff-einrichten)
+- [SAMBA Share für einfachen GEN24 Zugriff einrichten](#Einfaches SAMBA Share für GEN24 Zugriff einrichten)
 
 Dies ist die ausführlichen Installationsanleitung von Gen24 wird die Linux Mint (Debian - Ubuntu) Installation von Gen24 beschrieben.
 
@@ -307,177 +294,7 @@ Dies über "Settings / SCHEDULER"
 
 ![Bild](images/Pasted_image_20251030102050.png)
 
-# Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script":
-
-In Github von Gen24 können wir das Installation-Script von Wiggal herunter laden. 
-
-Dazu Firefox in Linux Mint aufrufen, und auf die Github Seite von Gen24 gehen:
-
-https://github.com/wiggal/GEN24_Ladesteuerung
-
-Danach laden wir uns das aktuellste install_gen24.sh script (Main Repository empfohlen) herunter, indem wir auf das install_gen24.sh file im Github Repository klicken, und es mit "download raw file" in Linux Mint herunter laden.
-
-![Bild](images/Pasted_image_20251030102100.png)
-
-![Bild](images/Pasted_image_20251030102105.png)
-
-Danach sollte es im home user Verzeichnis vom Admin User "pvadmin" unter "Downloads" verfügbar sein.
-
-## Nötige Individualisierung (Gen24 User; Passwort ...)
-
-Wenn man den im Skript vordefinierten "gen24" USER, dessen Passwort ändern möchte, ist dies vor dem Script start noch über den nano editor anzupassen.
-
-![Bild](images/Pasted_image_20251030102112.png)
-
-Was macht das Installation Script "install_gen24.sh"
-
-* prüft die Linux Distro, und lädt die für Gen24 nötigen Pakete der Linux Distribution herunter
-* prüft die Umgebung, zur Installation nötige Berechtigungen uvm.
-* legt den GEN24 User samt dem GEN24 Homeverzeichnis an
-* ladet und installiert den Gen24 Code aus github (derzeit immer das **Main Repository**)
-* konfiguriert und aktiviert die crontab Einstellungen im GEN24 User, welche die einzelnen Gen24 scripte zeitlich über contab gesteuert, zyklisch aufrufen.
-#### Optional: Anpassung der GEN24 Installationsvariablen:
-
-USERNAME="gen24"  %% eigener User Name & Berechtigung für Gen24 %%
-PASSWORD="gen24" %% User Passwort für "gen24" %% *) Das default passwort sollte unbedingt geändert werden* 
-HOMEDIR="/home/gen24"  %% Gen24 User Homeverzeichnis %%
-SHELL="/bin/bash" %% Shell Type sollte nicht geändert werden %%
-REPO_URL="https://github.com/wiggal/GEN24_Ladesteuerung.git"  %% Repository sollte nicht geändert werden %%
-REPO_DIR="/home/GEN24" %%Installationsverzeichnis vom GEN24 Code (Default Pfad)%%
-
-HINWEIS: **Ich habe das DEFAULT passwort** für den User gen24 geändert, und alle sonstigen Einstellungen von Wiggal  bei den obigen Default Werten belassen.
-
-Nun die gewünschten Parameter im Installation script anpassen und in Nano abspeichern **(STRG+X und danach die Änderungen mit Ja beantworten**)
-
-Danach die Berechtigung des install scripts abändern, um dass script startbar zu machen:
-
-chmod 755 ./install_gen24.sh 
-
-Danach das script mit ./install_gen24.sh starten und die Angaben im script folgen
-
-![Bild](images/Pasted_image_20251030102123.png)
-
-Nun werden die entsprechenden Python / PHP Pakete aus Debian / Ubuntu (bei Linux Mint) oder alternativen Linux Derivaten heruntergeladen. 
-
-Nachdem die Pakete installiert wurden wird das gewünschte Home Verzeichnis abgefragt: 
-Hier empfiehlt es sich den Standard Vorschlag zu belassen: (Für /home/GEN24 **mit "n" beantworten**)
-![Bild](images/Pasted_image_20251030102129.png)
-
-Nun wird die IP Adresse wie das "customer" passwort des Fonius WS abgefragt. 
-* Im meinem Beispiel wäre die Fronius IP Adresse: 10.10.10.230.
-* Nun ebenfalls das "Customer" Passwort (nicht das Techniker! Passwort) eingeben
-
-Nachdem die Angaben vervollständigt wurden, kommt die letzte Abfrage zur Installation der Gen24 python scripte welche danach über die Einträge im contab time scheduler aufgerufen werden, und unter dem nun generierten Linux user "gen24" laufen.
-![Bild](images/Pasted_image_20251030102135.png)
-
-Der erfolgreiche Abschluss der Installation wird danach angezeigt.
-
-![Bild](images/Pasted_image_20251030102139.png)
-
-# Erster Zugriff auf die GEN24 Ladesteuerung WEBGUI:
-
-Gehen wir direkt auf die IP Adresse des oben eingerichteten GEN24 Clients (bei mir http://10.10.10.6) sollte der Apache2 Server bereits erreichbar sein, und die Default Page anzeigen:
-
-![Bild](images/Pasted_image_20251030102144.png)
-
- Erweitern wir die Adresse um den Port 2424, erscheint erstmals die GEN24 WEBGUI:
-
-![Bild](images/Pasted_image_20251030102148.png)
-
-Im Menü Reiter "config" können wir auch gleich prüfen, welche Version installiert wurde. 
-(aus dem "Main Repository")
-## Nun prüfen wir die angelegten Cronjobs im user gen24
-
-Wechsel auf user gen24 mit 
-su - gen24
-
-Anteige der vorinstallierten  jobs mit
-crontab -l
-
-![Bild](images/Pasted_image_20251030102201.png)
-
-Hinweis: Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
-crontab -e  
-
-# Anpassung der Web GUI & Gen24 Konfiguration
-
-Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt im WEBGUI erfolgen kann. Dieses schreibt die Konfigurationsparameter in die jeweilige Datei *.ini* wo aus Sicherheitsgründen zur Editierung ein  Passwort benötigt wird.
-
-## Kurzbeschreibung des Konfig-Konzeptes
-
-Die jeweiligen *NAME.ini Dateien* beinhalten immer die Default Werte. Dessen Aufbau ändern sich sehr häufig im Laufe der GEN24 Weiterentwicklung.
-
-Damit die lokale, individuelle Konfiguration leicht nachgezogen werden kann, und nicht im Zuge eines Updates überschrieben wird , wird die Konfiguration in jenen Dateien mit der Endung *NAME_priv.ini Datei* geschrieben.
-
-Alle Konfigurationsdateien liegen immer im Unterverzeichnis CONFIG von Gen24
-
-![Bild](images/Pasted_image_20251030102214.png)
-## Kurzbeschreibung der wichtigsten "INI" Dateien:
-
-**weather:** Konfiguration der Wetterdaten Abfrage & Quellen
-**charge:** Konfiguration des Lade & Entladeverhaltens
-**default:** Konfiguration der wichtigsten Umgebungsparameter zur WS Ansteuerung
-**dynprice:** Konfiguration der dynamischen Strompreise & Anfrage Quellen
-**winter:** spezielle, zeitabhängige Konfiguration (z.b: nur gültig in Wintermonaten)
-
-Hinweis: Auf die einzelnen Konfigurationsparameter wird hier nicht genauer eingegangen. Weitere Details sind im GEN24 Github (WIKI, Dokumentation) zu finden.
-## Konfiguration der WEBGUI über config.php
-
-Nun sollten wir noch Anpassungen der WEBGUI vornehmen, welche die Anzeigeparameter & das Passwort zur Änderung aller "INI" Konfig Dateien über das WEBGUI, festlegen.
-
-Die wichtigsten Parameter im config.php, welches im Unterverzeichnis "html" liegt sind:
-
-$PV_Leistung_KWp = 11.4;  %% Bitte hier die korrekte PV Leistung eintragen. In meinem Fall 7.12 %% $Faktor_PVLeistung_Prognose = 1.00;
-$Diagrammgrenze = 25000;
-$passwd_configedit = "0815"; *) Das "Default Passwort" sollte auf einen anderen PIN geändert werden
-
-![Bild](images/Pasted_image_20251030102225.png)
-
--------------------------
-
-TIPPS & TRICKS:
-
-# Install Script & GITHUB Update Tipps:
-
-## MAIN RELEASE (Update über Install Script)
-
-Sobald eine Änderung im Main Repostory stattfindet (MAIN RELEASE), kann dies über den erneuten Aufruf des "install scripts" erfolgen. 
-
-# Minor oder Beta RELEASE Update (per git befehl)
-
-Sollte ein Update auf eine "Minor / Beta" Version nötig sein, welche noch nicht im MAIN Repository liegt, kann das Update manuell erfolgen. 
-
-**Hinweis:** Jedes Update von Minor bzw. Beta Releases kann **unbekannte Risiken und Fehler** hervorrufen. So wird empfohlen, IMMER vorher einem Update **ein aktuelles Backup** aller GEN24 Dateien zu ziehen
-(besonders wichtig sind alle SQL Datenbank Dateien, da diese eure gesamte Historie & aktuellsten Prognose Werte beinhalten)
-
-Über User Gen24, in das Verzeichnis /home/GEN24 gehen
-cd /home/GEN24
-
-Die wichtigsten git Befehle sind dabei:
-
-git status *) Anzeige der aktuellen REPO über Befehl*
-git fetch *) zeigt alle verfügbaren REPOs an*
-git checkout v0.38.8 *) wechselt in diesem Beispiel auf die REPO Version v.0.38.8*
-git checkout main *) wechselt auf die "MAIN" Repo von Gen24*
-git pull *)  Zieht den "geänderten Code" aus der zuvor "aus-gecheckten" REPO
-
-Tipp: Dateien die zukünftig nicht mehr überschieben werden sollen (z.B. weatherData.sqlite) könnten in die Datei .gitignore aufgenommen werden.
-# BEISPIEL: Update von 0.38.7 auf 0.38.8
-
-1) Wechsel in das Gen24 Verzeichnis.
-2) Prüfen der aktuellen Version mit git status  (v.0.38.7)
-
-![Bild](images/Pasted_image_20251030102240.png)
-
-3) "Aus-checken" in die gewünschte Version 0.38.8
-
-![Bild](images/Pasted_image_20251030102244.png)
-
-4) Update des Codes mit 
-git pull
-
-Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
-# DRAFT!: SAMBA Share für einfachen GEN24 Zugriff einrichten
+# Einfaches SAMBA Share für GEN24 Zugriff einrichten
 
 Sollten Dateien aus der GEN24 heruntergeladen, direkt über externe Tools (notepad ++) in Windows editiert oder extern gesichert werden, kann die Einrichtung eines SAMBA Shares durchaus von Vorteil sein. 
 
@@ -509,7 +326,4 @@ Einrichtung & Neustart des SMB Daemons
 
 Status Abfrage SAMBA
 5)  systemctl status smbd
-> 
-***
-
 
