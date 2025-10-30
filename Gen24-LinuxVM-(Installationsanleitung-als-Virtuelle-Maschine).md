@@ -62,7 +62,6 @@ Warum verwende ich Linux Mint:
 2) Linux Mint - OS Basis-Installation in der VM
 3) Einrichtung von ssh, Remotedesktop & user admin Umgebung
 4) Installation von Gen24 & nötige Vorbereitung
-
 # Nötige Vorbereitungen
 ### Empfohlene VM Einstellungen während der Installation:
 
@@ -73,7 +72,10 @@ Virtuelle Grafkkarte: QFX (best)
 Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auch aus (intel, realtek ...))
 *) Die vmdisk Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
 
-![[Pasted image 20251030074311.png]]
+### TEST SYNC JPG
+![[Pasted image 20251030075522.png]]
+
+![[Pasted image 20251030075548.png]]
 
 VMDISK Format: qcow2 *) Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Ausgangsbasis zur VMDISK Erstellung, Mit qcow2 wird realer HDD Space eingespart, mit leicht weniger I/O Performance was aber beim Gen24 sicher nicht ins Gewicht fällt.
 
