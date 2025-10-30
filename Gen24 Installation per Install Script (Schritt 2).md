@@ -38,7 +38,6 @@ Danach laden wir uns das aktuellste install_gen24.sh script (Main Repository emp
 ![Bild](images/Pasted_image_20251030102105.png)
 
 Danach sollte es im home user Verzeichnis vom Admin User "pvadmin" unter "Downloads" verfügbar sein.
-
 ## Nötige Individualisierung (Gen24 User; Passwort ...)
 
 Wenn man den im Skript vordefinierten "gen24" USER, dessen Passwort ändern möchte, ist dies vor dem Script start noch über den nano editor anzupassen.
@@ -67,7 +66,7 @@ Nun die gewünschten Parameter im Installation script anpassen und in Nano abspe
 
 Danach die Berechtigung des install scripts abändern, um dass script startbar zu machen:
 
-chmod 755 ./install_gen24.sh 
+```chmod 755 ./install_gen24.sh```
 
 Danach das script mit ./install_gen24.sh starten und die Angaben im script folgen
 
@@ -105,15 +104,15 @@ Im Menü Reiter "config" können wir auch gleich prüfen, welche Version install
 ## Nun prüfen wir die angelegten Cronjobs im user gen24
 
 Wechsel auf user gen24 mit 
-su - gen24
+```su - gen24```
 
 Anteige der vorinstallierten  jobs mit
-crontab -l
+```crontab -l```
 
 ![Bild](images/Pasted_image_20251030102201.png)
 
 Hinweis: Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
-crontab -e  
+```crontab -e```  
 
 # Anpassung der Web GUI & Gen24 Konfiguration
 
@@ -167,29 +166,28 @@ Sollte ein Update auf eine "Minor / Beta" Version nötig sein, welche noch nicht
 (besonders wichtig sind alle SQL Datenbank Dateien, da diese eure gesamte Historie & aktuellsten Prognose Werte beinhalten)
 
 Über User Gen24, in das Verzeichnis /home/GEN24 gehen
-cd /home/GEN24
+```cd /home/GEN24```
 
 Die wichtigsten git Befehle sind dabei:
 
-git status *) Anzeige der aktuellen REPO über Befehl*
-git fetch *) zeigt alle verfügbaren REPOs an*
-git checkout v0.38.8 *) wechselt in diesem Beispiel auf die REPO Version v.0.38.8*
-git checkout main *) wechselt auf die "MAIN" Repo von Gen24*
-git pull *)  Zieht den "geänderten Code" aus der zuvor "aus-gecheckten" REPO
+```git status``` *) Anzeige der aktuellen REPO über Befehl*
+```git fetch``` *) zeigt alle verfügbaren REPOs an*
+```git checkout v0.38.8``` *) wechselt in diesem Beispiel auf die REPO Version v.0.38.8*
+```git checkout main``` *) wechselt auf die "MAIN" Repo von Gen24*
+```git pull``` *)  Zieht den "geänderten Code" aus der zuvor "aus-gecheckten" REPO
 
-Tipp: Dateien die zukünftig nicht mehr überschieben werden sollen (z.B. weatherData.sqlite) könnten in die Datei .gitignore aufgenommen werden.
+Tipp: Dateien die zukünftig nicht mehr überschrieben werden sollen (z.B. weatherData.sqlite) könnten in die Datei .gitignore aufgenommen werden.
 # BEISPIEL: Update von 0.38.7 auf 0.38.8
 
 1) Wechsel in das Gen24 Verzeichnis.
-2) Prüfen der aktuellen Version mit git status  (v.0.38.7)
+2) Prüfen der aktuellen Version mit ```git status```  (v.0.38.7)
 
 ![Bild](images/Pasted_image_20251030102240.png)
 
-3) "Aus-checken" in die gewünschte Version 0.38.8
+3) "Aus-checken" in die gewünschte Version 0.38.8 mit ```git checkout``` 
 
 ![Bild](images/Pasted_image_20251030102244.png)
 
-4) Update des Codes mit 
-git pull
+4) Update des Codes mit ```git pull```
 
 Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
