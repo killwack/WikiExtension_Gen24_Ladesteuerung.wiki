@@ -36,7 +36,7 @@ Dies ist die ausführlichen Installationsanleitung von Gen24 wird die Linux Mint
 Das Linux Mint Betriebssystem wurde auf einer virtuellen Maschine (QEMU - Linux VM) installiert. Diese Anleitung hilft auch bei der direkten Installation auf einer entsprechenden Hardware, wo eine andere Debian / Ubuntu Distribution bereits läuft, oder auch lauffähig ist. 
 
 Die OS Installation von weiteren Lösungen, wie die Installation auf einem Raspberry Pi oder in einer Docker Contrainer Umgebung werden hier nicht beschrieben, aber die Vorbereitung und Installation der hier beschriebenen GEN24 Installationsroutine läuft auch unter den alternativen OS Umgebungen, gleichermaßen ab.
-# Einleitung 
+# Einleitung  - TEST ÄNDERUNG SYNC
 
 In meinem Beispiel wird Linux Mint in einer Virtualisierungsumgebung als Virtuelle Maschine (VM) installiert. Die Anleitung kann aber auch für andere, Ubuntu basierte Linux Varianten herangezogen werden.
 
@@ -73,7 +73,7 @@ Virtuelle Grafkkarte: QFX (best)
 Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auch aus (intel, realtek ...))
 *) Die vmdisk Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
 
-<img width="450" height="170" alt="Pasted image 20241124132500" src="https://github.com/user-attachments/assets/d4112045-7499-4ed6-8dce-1a42919ea76c" />
+![[Pasted image 20251030074311.png]]
 
 VMDISK Format: qcow2 *) Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Ausgangsbasis zur VMDISK Erstellung, Mit qcow2 wird realer HDD Space eingespart, mit leicht weniger I/O Performance was aber beim Gen24 sicher nicht ins Gewicht fällt.
 
