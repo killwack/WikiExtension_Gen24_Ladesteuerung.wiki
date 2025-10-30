@@ -1,10 +1,15 @@
-Version 0.2
-	- Autostart von Obsidian
+<!-- markdownlint-disable -->
+AUTOGENERATE TOC: NO
+<!-- markdownlint-enable -->
 <!-- markdownlint-disable -->
 <!-- TOC START -->
 <!-- NO TOC -->
 <!-- TOC END -->
 <!-- markdownlint-enable -->
+
+
+Version 0.2
+	- Autostart von Obsidian
 
 Version 0.2
 OPTIMIERUNG: Aufteilung nach Themengebiet (OS Installation & Gen24 Installation) 

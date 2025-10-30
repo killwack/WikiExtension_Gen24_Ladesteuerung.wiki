@@ -1,10 +1,14 @@
-# TEST TOC
-
+<!-- markdownlint-disable -->
+AUTOGENERATE TOC: NO
+<!-- markdownlint-enable -->
 <!-- markdownlint-disable -->
 <!-- TOC START -->
 <!-- NO TOC -->
 <!-- TOC END -->
 <!-- markdownlint-enable -->
+
+
+# TEST TOC
 
 # TEST TOC
 
