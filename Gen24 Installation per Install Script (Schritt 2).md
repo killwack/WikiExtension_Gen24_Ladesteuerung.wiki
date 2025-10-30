@@ -148,24 +148,24 @@ $PV_Leistung_KWp = 11.4;
 >Bitte hier die korrekte PV Leistung eintragen. In meinem Fall 7.12  
 
 $Faktor_PVLeistung_Prognose = 1.00;
-$Diagrammgrenze = 25000;
-$passwd_configedit = "0815";
 
+$Diagrammgrenze = 25000;
+
+$passwd_configedit = "0815";
 >Das "Default Passwort" sollte auf einen anderen PIN geändert werden
 
 ![Bild](images/Pasted_image_20251030102225.png)
 
 -------------------------
 
-TIPPS & TRICKS:
+# Weitere TIPPS & TRICKS:
 
-# Install Script & GITHUB Update Tipps:
+## Install Script & GITHUB Update Tipps:
 
-## MAIN RELEASE (Update über Install Script)
+### MAIN RELEASE (Update über Install_Script)
 
 Sobald eine Änderung im Main Repostory stattfindet (MAIN RELEASE), kann dies über den erneuten Aufruf des "install scripts" erfolgen. 
-
-# Minor oder Beta RELEASE Update (per git befehl)
+### Minor oder Beta RELEASE Update (Manuell, per git Befehle)
 
 Sollte ein Update auf eine "Minor / Beta" Version nötig sein, welche noch nicht im MAIN Repository liegt, kann das Update manuell erfolgen. 
 
