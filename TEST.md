@@ -1,6 +1,6 @@
 <!-- markdownlint-disable -->
 <!-- TOC START -->
-## Table of Contents
+## Inhaltsverzeichnis:
 - TEST TOC 1
 - TEST TOC 2
 - TEST TOC 3
