@@ -83,6 +83,7 @@ Nun wird die IP Adresse wie das "customer" passwort des Fonius WS abgefragt.
 * Nun ebenfalls das "Customer" Passwort (nicht das Techniker! Passwort) eingeben
 
 Nachdem die Angaben vervollständigt wurden, kommt die letzte Abfrage zur Installation der Gen24 python scripte welche danach über die Einträge im contab time scheduler aufgerufen werden, und unter dem nun generierten Linux user "gen24" laufen.
+
 ![Bild](images/Pasted_image_20251030102135.png)
 
 Der erfolgreiche Abschluss der Installation wird danach angezeigt.
@@ -103,21 +104,18 @@ Im Menü Reiter "config" können wir auch gleich prüfen, welche Version install
 (aus dem "Main Repository")
 ## Nun prüfen wir die angelegten Cronjobs im user gen24
 
-Wechsel auf user gen24 mit 
-```su - gen24```
+Wechsel auf user gen24 mit ```su - gen24```
 
-Anteige der vorinstallierten  jobs mit
-```crontab -l```
+Anzeige der vorinstallierten  jobs mit ```crontab -l```
 
 ![Bild](images/Pasted_image_20251030102201.png)
 
 Hinweis: Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
-```crontab -e```  
 
+```crontab -e```  
 # Anpassung der Web GUI & Gen24 Konfiguration
 
 Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt im WEBGUI erfolgen kann. Dieses schreibt die Konfigurationsparameter in die jeweilige Datei *.ini* wo aus Sicherheitsgründen zur Editierung ein  Passwort benötigt wird.
-
 ## Kurzbeschreibung des Konfig-Konzeptes
 
 Die jeweiligen *NAME.ini Dateien* beinhalten immer die Default Werte. Dessen Aufbau ändern sich sehr häufig im Laufe der GEN24 Weiterentwicklung.
@@ -129,11 +127,15 @@ Alle Konfigurationsdateien liegen immer im Unterverzeichnis CONFIG von Gen24
 ![Bild](images/Pasted_image_20251030102214.png)
 ## Kurzbeschreibung der wichtigsten "INI" Dateien:
 
-**weather:** Konfiguration der Wetterdaten Abfrage & Quellen
-**charge:** Konfiguration des Lade & Entladeverhaltens
-**default:** Konfiguration der wichtigsten Umgebungsparameter zur WS Ansteuerung
-**dynprice:** Konfiguration der dynamischen Strompreise & Anfrage Quellen
-**winter:** spezielle, zeitabhängige Konfiguration (z.b: nur gültig in Wintermonaten)
+**weather:** Konfiguration der Wetterdaten Abfrage & Quellen 
+
+**charge:** Konfiguration des Lade & Entladeverhaltens 
+
+**default:** Konfiguration der wichtigsten Umgebungsparameter zur WS Ansteuerung 
+
+**dynprice:** Konfiguration der dynamischen Strompreise & Anfrage Quellen 
+
+**winter:** spezielle, zeitabhängige Konfiguration (z.b: nur gültig in Wintermonaten) 
 
 Hinweis: Auf die einzelnen Konfigurationsparameter wird hier nicht genauer eingegangen. Weitere Details sind im GEN24 Github (WIKI, Dokumentation) zu finden.
 ## Konfiguration der WEBGUI über config.php
@@ -142,9 +144,14 @@ Nun sollten wir noch Anpassungen der WEBGUI vornehmen, welche die Anzeigeparamet
 
 Die wichtigsten Parameter im config.php, welches im Unterverzeichnis "html" liegt sind:
 
-$PV_Leistung_KWp = 11.4;  %% Bitte hier die korrekte PV Leistung eintragen. In meinem Fall 7.12 %% $Faktor_PVLeistung_Prognose = 1.00;
+$PV_Leistung_KWp = 11.4; 
+>Bitte hier die korrekte PV Leistung eintragen. In meinem Fall 7.12  
+
+$Faktor_PVLeistung_Prognose = 1.00;
 $Diagrammgrenze = 25000;
-$passwd_configedit = "0815"; *) Das "Default Passwort" sollte auf einen anderen PIN geändert werden
+$passwd_configedit = "0815";
+
+>Das "Default Passwort" sollte auf einen anderen PIN geändert werden
 
 ![Bild](images/Pasted_image_20251030102225.png)
 
