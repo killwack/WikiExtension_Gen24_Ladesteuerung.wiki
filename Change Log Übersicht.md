@@ -5,6 +5,12 @@
 <!-- markdownlint-enable -->
 
 <!-- markdownlint-disable -->
+<!-- TOC START -->
+<!-- NO TOC -->
+<!-- TOC END -->
+<!-- markdownlint-enable -->
+
+<!-- markdownlint-disable -->
 <!-- NO TOC: This file should not generate a Table of Contents -->
 <!-- markdownlint-enable -->
 
