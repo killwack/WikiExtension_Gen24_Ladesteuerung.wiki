@@ -1,33 +1,11 @@
-# TEST TOC
-
-# TEST TOC
-
-# Inhaltsverzeichnis Linux Mint Installation
-***
-
-- [Einleitung ](#einleitung)
-- [Welche Themen umfasst diese Anleitung:](#welche-themen-umfasst-diese-anleitung-)
-- [Nötige Vorbereitungen](#n-tige-vorbereitungen)
-    - [Empfohlene VM Einstellungen während der Installation:](#empfohlene-vm-einstellungen-w-hrend-der-installation-)
-    - [Empfohlene VM Einstellungen im Betrieb](#empfohlene-vm-einstellungen-im-betrieb)
-    - [Weitere spezifische Daten, welche zur Installation nötig sind.:](#weitere-spezifische-daten-welche-zur-installation-n-tig-sind-)
-- [Linux Mint - OS Basis-Installation in der VM](#linux-mint-os-basis-installation-in-der-vm)
-- [Linux Mint - Optimierung für Gen24 Ladesteuerung](#linux-mint-optimierung-f-r-gen24-ladesteuerung)
-  - [Einrichten einer statischen IP Adresse](#einrichten-einer-statischen-ip-adresse)
-  - [SSH Zugriff aktivieren](#ssh-zugriff-aktivieren)
-  - [Linux Mint OS Update](#linux-mint-os-update)
-  - [Bei QEMU empfiehlt es sich auch die "KVM Treiber" in Linux zu installieren: (optional)](#bei-qemu-empfiehlt-es-sich-auch-die-kvm-treiber-in-linux-zu-installieren-optional-)
-  - [Remote Desktop Installation für Windows RDP Zugriff (optional)](#remote-desktop-installation-f-r-windows-rdp-zugriff-optional-)
-    - [Testen der RDP Erreichbarkeit:](#testen-der-rdp-erreichbarkeit-)
-  - [Backup & RESTORE per TimeShift APPLIKATION](#backup-restore-per-timeshift-applikation)
-- [SAMBA Share für einfachen GEN24 Zugriff einrichten](#Einfaches SAMBA Share für GEN24 Zugriff einrichten)
+# Einleitung
 
 Dies ist die ausführlichen Installationsanleitung von Gen24 wird die Linux Mint (Debian - Ubuntu) Installation von Gen24 beschrieben.
 
 Das Linux Mint Betriebssystem wurde auf einer virtuellen Maschine (QEMU - Linux VM) installiert. Diese Anleitung hilft auch bei der direkten Installation auf einer entsprechenden Hardware, wo eine andere Debian / Ubuntu Distribution bereits läuft, oder auch lauffähig ist. 
 
 Die OS Installation von weiteren Lösungen, wie die Installation auf einem Raspberry Pi oder in einer Docker Contrainer Umgebung werden hier nicht beschrieben, aber die Vorbereitung und Installation der hier beschriebenen GEN24 Installationsroutine läuft auch unter den alternativen OS Umgebungen, gleichermaßen ab.
-# Einleitung
+# Beispiel
 
 In meinem Beispiel wird Linux Mint in einer Virtualisierungsumgebung als Virtuelle Maschine (VM) installiert. Die Anleitung kann aber auch für andere, Ubuntu basierte Linux Varianten herangezogen werden.
 

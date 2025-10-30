@@ -1,11 +1,4 @@
-# TEST TOC
-Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
-# TEST TOC
-
-# Inhaltsverzeichnis Gen24 Script Installation
-***
-
- # Einleitung
+# Einleitung
 
 Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.
 
