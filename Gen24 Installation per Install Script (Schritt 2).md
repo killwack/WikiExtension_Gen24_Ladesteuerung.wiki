@@ -15,6 +15,15 @@ Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem 
 # Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script"
 
 In Github von Gen24 können wir das Installation-Script von Wiggal herunter laden. 
+### Über Curl Befehl:
+
+Als User pvadmin aus dem Home Verzeichnis folgenden curl command absetzen:
+
+```
+curl https://raw.githubusercontent.com/wiggal/GEN24_Ladesteuerung/refs/heads/main/install_gen24.sh >install_gen24.sh
+```
+
+### Oder manuell als Download:
 
 Dazu Firefox in Linux Mint aufrufen, und auf die Github Seite von Gen24 gehen:
 
