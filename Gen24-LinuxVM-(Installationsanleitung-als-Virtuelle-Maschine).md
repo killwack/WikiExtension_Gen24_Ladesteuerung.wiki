@@ -77,6 +77,14 @@ BILD 1
 ![Bild](images/Pasted_image_20251030091646.png)
 ## -------- TEST SYNC  12 - TEST UPDATE "12" 
 
+BILD 2
+
+!Bild
+
+BILD 3
+!Bild
+
+
 VMDISK Format: qcow2 *) Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Ausgangsbasis zur VMDISK Erstellung, Mit qcow2 wird realer HDD Space eingespart, mit leicht weniger I/O Performance was aber beim Gen24 sicher nicht ins Gewicht fällt.
 
 Hinweis: Die VMDISK Umgebung liegt bei mir auf einer schnellen NVME HDD.
