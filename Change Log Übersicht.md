@@ -1,3 +1,8 @@
+<!-- TOC START -->
+<!-- NO TOC -->
+<!-- TOC END -->
+
+<!-- NO TOC -->
 
 Version 0.2
 OPTIMIERUNG: Aufteilung nach Themengebiet (OS Installation & Gen24 Installation) 

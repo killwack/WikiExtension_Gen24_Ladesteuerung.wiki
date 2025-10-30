@@ -1,28 +1,22 @@
+<!-- TOC START -->
+<!-- NO TOC -->
+<!-- TOC END -->
+
+# TEST TOC
+
+<!-- TOC START -->
+<!-- TOC END -->
 # Inhaltsverzeichnis Gen24 Script Installation
 ***
 
-- [Einleitung ](#einleitung)
-- [Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script":](#installation-der-gen24-ladesteuerung-per-gen24-installation-script-)
-  - [Nötige Individualisierung (Gen24 User; Passwort ...)](#n-tige-individualisierung-gen24-user-passwort-)
-    - [# Optional: Anpassung der GEN24 Installationsvariablen:](#-optional-anpassung-der-gen24-installationsvariablen-)
-- [Erster Zugriff auf die GEN24 Ladesteuerung WEBGUI:](#erster-zugriff-auf-die-gen24-ladesteuerung-webgui-)
-  - [Nun prüfen wir die angelegten Cronjobs im user gen24](#nun-pr-fen-wir-die-angelegten-cronjobs-im-user-gen24)
-- [Anpassung der Web GUI & Gen24 Konfiguration](#anpassung-der-web-gui-gen24-konfiguration)
-  - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
-  - [Kurzbeschreibung der wichtigsten "INI" Dateien:](#kurzbeschreibung-der-wichtigsten-ini-dateien-)
-  - [Konfiguration der WEBGUI über config.php](#konfiguration-der-webgui-ber-config-php)
-- [Install Script & GITHUB Update Tipps:](#install-script-github-update-tipps-)
-  - [MAIN RELEASE (Update über Install Script)](#main-release-update-ber-install-script-)
-- [Minor oder Beta RELEASE Update (per git befehl)](#minor-oder-beta-release-update-per-git-befehl-)
-- [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0-38-7-auf-0-38-8)
-# Einleitung
+ # Einleitung
 
 Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.
 
 Es soll u.a. auch Einsteigern die leichtere Möglichkeit geben, die Installation der von Wiggal entwickelten "GEN24 Ladesteuerung" einfacher zu meistern.
 
 Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem separaten Wiki Eintrag unter Schritt 1: [[Linux Mint OS Installation für Gen24 (Schritt 1)]] nachgelesen werden.
-# Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script":
+# Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script"
 
 In Github von Gen24 können wir das Installation-Script von Wiggal herunter laden. 
 

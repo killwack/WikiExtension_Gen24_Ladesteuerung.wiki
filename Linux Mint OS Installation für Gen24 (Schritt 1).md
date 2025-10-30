@@ -1,3 +1,11 @@
+<!-- TOC START -->
+<!-- NO TOC -->
+<!-- TOC END -->
+
+# TEST TOC
+
+<!-- TOC START -->
+<!-- TOC END -->
 # Inhaltsverzeichnis Linux Mint Installation
 ***
 
