@@ -177,17 +177,17 @@ Sollte ein Update auf eine "Minor / Beta" Version nötig sein, welche noch nicht
 
 Die wichtigsten git Befehle sind dabei:
 
-```git status``` *) Anzeige der aktuellen REPO über Befehl*
-```git fetch``` *) zeigt alle verfügbaren REPOs an*
-```git checkout v0.38.8``` *) wechselt in diesem Beispiel auf die REPO Version v.0.38.8*
-```git checkout main``` *) wechselt auf die "MAIN" Repo von Gen24*
-```git pull``` *)  Zieht den "geänderten Code" aus der zuvor "aus-gecheckten" REPO
+* ```git status``` Anzeige der aktuellen REPO über Befehl*
+* ```git fetch```   zeigt alle verfügbaren REPOs an*
+* ```git checkout v0.38.8``` wechselt in diesem Beispiel auf die REPO Version v.0.38.8
+* ```git checkout main``` wechselt auf die "MAIN" Repo von Gen24*
+* ```git pull``` Zieht den "geänderten Code" aus der zuvor "aus-gecheckten" REPO
 
 Tipp: Dateien die zukünftig nicht mehr überschrieben werden sollen (z.B. weatherData.sqlite) könnten in die Datei .gitignore aufgenommen werden.
 # BEISPIEL: Update von 0.38.7 auf 0.38.8
 
 1) Wechsel in das Gen24 Verzeichnis.
-2) Prüfen der aktuellen Version mit ```git status```  (v.0.38.7)
+2) Prüfen der aktuellen Version mit ```git status``` 
 
 ![Bild](images/Pasted_image_20251030102240.png)
 
