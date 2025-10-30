@@ -1,15 +1,3 @@
-<!-- AUTOGENERATE TOC: YES -->
-<!-- markdownlint-disable -->
-<!-- TOC START -->
-## Inhaltsverzeichnis
-- TEST TOC 1
-- TEST TOC 2
-- TEST TOC 3
-- TEST TOC 4
-<!-- TOC END -->
-<!-- markdownlint-enable -->
-
-
 # TEST TOC 1
 Text 1
 # TEST TOC 2
