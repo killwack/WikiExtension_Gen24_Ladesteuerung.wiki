@@ -76,7 +76,6 @@ BILD 1
 
 ![Bild](images/Pasted_image_20251030091646.png)
 ## -------- TEST SYNC  11 - TEST UPDATE "11" 
-
 BILD 3
 ![Bild](images/Pasted_image_20251030091713.png)
 
