@@ -72,7 +72,7 @@ Virtuelle Grafkkarte: QFX (best)
 Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auch aus (intel, realtek ...))
 *) Die vmdisk Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
 
-## -------- TEST SYNC  4 - TEST UPDATE "4"
+## -------- TEST SYNC  5 - TEST UPDATE "5"
 
 ![Bild](images/Pasted_image_20251030081522.png)
 
