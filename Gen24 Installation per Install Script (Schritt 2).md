@@ -1,24 +1,13 @@
+# TEST TOC
+Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
 <!-- markdownlint-disable -->
 <!-- TOC START -->
 <!-- NO TOC -->
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
-<!-- markdownlint-disable -->
-<!-- TOC START -->
-<!-- NO TOC -->
-<!-- TOC END -->
-<!-- markdownlint-enable -->
-
-<!-- markdownlint-disable -->
-<!-- TOC START -->
-<!-- NO TOC: This file should not generate a Table of Contents -->
-<!-- TOC END -->
-<!-- markdownlint-enable -->
 # TEST TOC
 
-<!-- TOC START -->
-<!-- TOC END -->
 # Inhaltsverzeichnis Gen24 Script Installation
 ***
 

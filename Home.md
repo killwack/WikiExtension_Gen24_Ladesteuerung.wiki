@@ -1,14 +1,11 @@
-<!-- markdownlint-disable -->
-<!-- TOC START -->
-<!-- NO TOC -->
-<!-- TOC END -->
-<!-- markdownlint-enable -->
+# TEST TOC
 
 <!-- markdownlint-disable -->
 <!-- TOC START -->
 <!-- NO TOC -->
 <!-- TOC END -->
 <!-- markdownlint-enable -->
+
 # TEST TOC
 # TEST TOC 2
 

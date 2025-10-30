@@ -1,25 +1,13 @@
-<!-- markdownlint-disable -->
-<!-- TOC START -->
-<!-- NO TOC -->
-<!-- TOC END -->
-<!-- markdownlint-enable -->
+# TEST TOC
 
 <!-- markdownlint-disable -->
 <!-- TOC START -->
 <!-- NO TOC -->
-<!-- TOC END -->
-<!-- markdownlint-enable -->
-
-<!-- markdownlint-disable -->
-<!-- TOC START -->
-<!-- NO TOC: This file should not generate a Table of Contents -->
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 # TEST TOC
 
-<!-- TOC START -->
-<!-- TOC END -->
 # Inhaltsverzeichnis Linux Mint Installation
 ***
 
