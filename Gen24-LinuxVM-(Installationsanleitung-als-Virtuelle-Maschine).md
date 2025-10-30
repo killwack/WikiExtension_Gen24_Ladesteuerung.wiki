@@ -36,7 +36,7 @@ Dies ist die ausführlichen Installationsanleitung von Gen24 wird die Linux Mint
 Das Linux Mint Betriebssystem wurde auf einer virtuellen Maschine (QEMU - Linux VM) installiert. Diese Anleitung hilft auch bei der direkten Installation auf einer entsprechenden Hardware, wo eine andere Debian / Ubuntu Distribution bereits läuft, oder auch lauffähig ist. 
 
 Die OS Installation von weiteren Lösungen, wie die Installation auf einem Raspberry Pi oder in einer Docker Contrainer Umgebung werden hier nicht beschrieben, aber die Vorbereitung und Installation der hier beschriebenen GEN24 Installationsroutine läuft auch unter den alternativen OS Umgebungen, gleichermaßen ab.
-# Einleitung  - TEST ÄNDERUNG SYNC
+# Einleitung
 
 In meinem Beispiel wird Linux Mint in einer Virtualisierungsumgebung als Virtuelle Maschine (VM) installiert. Die Anleitung kann aber auch für andere, Ubuntu basierte Linux Varianten herangezogen werden.
 
@@ -72,7 +72,7 @@ Virtuelle Grafkkarte: QFX (best)
 Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auch aus (intel, realtek ...))
 *) Die vmdisk Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
 
-## -------- TEST SYNC  3 - TEST UPDATE "3"
+## -------- TEST SYNC  4 - TEST UPDATE "4"
 
 ![Bild](images/Pasted_image_20251030081522.png)
 
@@ -81,7 +81,6 @@ VMDISK Format: qcow2 *) Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Aus
 Hinweis: Die VMDISK Umgebung liegt bei mir auf einer schnellen NVME HDD.
 
 Die obigen Werte können auch unterschritten werden, nur benötigt die Installation dann einfach einiges länger an Zeit bis zum Abschluss ...
-
 ### Empfohlene VM Einstellungen im Betrieb
 
 Nach der Installation können zumindest die VM Parameter "Memory und CPU"  stark verringert werden. Für mich reicht beim GEN24LVM (so benannte ich meine VM) im Betrieb locker aus:
