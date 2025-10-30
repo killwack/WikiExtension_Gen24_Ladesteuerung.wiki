@@ -75,7 +75,7 @@ Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auc
 BILD 1
 
 ![Bild](images/Pasted_image_20251030091646.png)
-## -------- TEST SYNC  11 - TEST UPDATE "11" 
+## -------- TEST SYNC  12 - TEST UPDATE "12" 
 BILD 3
 ![Bild](images/Pasted_image_20251030091713.png)
 
