@@ -1,4 +1,3 @@
-<!-- markdownlint-disable -->
 <!-- TOC START -->
 ## Table of Contents
 - TEST TOC 1
@@ -6,7 +5,8 @@
 - TEST TOC 3
 - TEST TOC 4
 <!-- TOC END -->
-<!-- markdownlint-enable -->
+
+<!-- AUTOGENERATE TOC: YES -->
 
 <!-- AUTOGENERATE TOC: YES -->
 
