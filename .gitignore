@@ -1,0 +1,4 @@
+*.log
+.obsidian/
+Thumbs.db
+*.tmp
