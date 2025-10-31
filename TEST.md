@@ -25,6 +25,7 @@
 
 
 
+
 # TEST H1 - Nach AUTOGEN TOC - Fülltext
 Erster Text & Überschrift nach AUTOGEN Inhaltsverzeichnis (Sichtbar / Markdownlint enable)
 
@@ -76,11 +77,11 @@ $MATH CODE SAMPLE TEST$
 
 # TEST-BILD 1
 
-![Pasted image 20251031094128.png](images/Pasted image 20251031094128.png)
+![Pasted image 20251031094128.png](images/Pasted%20image%2020251031094128.png)
 # TEST-BILD 2
 
-![Pasted image 20251031094152.png](images/Pasted image 20251031094152.png)
+![Pasted image 20251031094152.png](images/Pasted%20image%2020251031094152.png)
 
 # TEST-BILD 3
 
-![Pasted image 20251031094238.png](images/Pasted image 20251031094238.png)
+![Pasted image 20251031094238.png](images/Pasted%20image%2020251031094238.png)
