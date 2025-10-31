@@ -23,8 +23,6 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
-
-
 # TEST H1 - Nach AUTOGEN TOC - Fülltext
 Erster Text & Überschrift nach AUTOGEN Inhaltsverzeichnis (Sichtbar / Markdownlint enable)
 
@@ -62,9 +60,9 @@ Text 4
  ==Text 5==  
 Diverse Formatierungen (Code Sample; Math Code & Kommentare)
 
-`CODE SAMPLE TEST`
-$MATH CODE SAMPLE TEST$
-%% COMMENT SAMPLE TEST %%
+`CODE SAMPLE TEST`  
+$MATH CODE SAMPLE TEST$  
+%% COMMENT SAMPLE TEST %%  
 # TEST Überschriften (Hierarchie 1 bis 5)
 
 # TEST H1
