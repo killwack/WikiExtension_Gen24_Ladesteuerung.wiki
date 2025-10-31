@@ -1,0 +1,6 @@
+﻿# exclude.txt - Liste der auszuschlieÃŸenden Dateien/Ordner
+# Jede Zeile: Dateiname oder Ordnername
+# Beispiel:
+_Footer.md
+Change Log Overview.md
+Ordnername

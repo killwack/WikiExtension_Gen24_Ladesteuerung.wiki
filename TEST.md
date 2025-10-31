@@ -1,6 +1,6 @@
 <!-- markdownlint-disable -->
 <!-- TOC START -->
-<!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. Dieser Bereich wird automatisch generiert und darf NICHT manuell veraendert werden. -->
+<!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
 ## Inhaltsverzeichnis
 - [TEST H1 - Nach AUTOGEN TOC - Fülltext](#test-h1---nach-autogen-toc---flltext)
 - [TEST Normaler Text](#test-normaler-text)
@@ -22,7 +22,6 @@
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
 
 
 
