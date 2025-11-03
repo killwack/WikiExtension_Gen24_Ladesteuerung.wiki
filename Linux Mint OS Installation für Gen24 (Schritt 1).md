@@ -26,6 +26,7 @@
 
 
 
+
 # Einleitung
 
 Dies ist die ausführliche Installationsanleitung für Gen24, in der die Linux-Mint-Installation beschrieben wird.
@@ -350,14 +351,14 @@ Danach mit nano die Samba Config Datei wie folgt erweitern:
 
 *HINWEIS:* Bitte entsprechend deiner Konfiguration in der smd.conf Datei anpassen!
 
-[sharename]
-        comment = GEN24 Ladesteuerung
-        path = /home/pvadmin/GEN24
-        valid users = pvadmin
-        read only = no
-        browseable = yes
-        public = no
-        writable = yes
+`[sharename]`
+        `comment = GEN24 Ladesteuerung`
+        `path = /home/pvadmin/GEN24`
+        `valid users = pvadmin`
+        `read only = no`
+        `browseable = yes`
+        `public = no`
+        `writable = yes`
 
 Einrichtung & Neustart des SMB Prozesses über:
 
