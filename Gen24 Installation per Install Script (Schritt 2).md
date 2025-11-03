@@ -24,6 +24,7 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
+
 # Einleitung
 
 Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.
@@ -150,14 +151,22 @@ Im Menü Reiter "config" können wir auch gleich prüfen, welche Version install
 (aus dem "Main Repository")
 ## Nun prüfen wir die angelegten Cronjobs im user gen24
 
-* Wechsel auf user gen24 mit ```su - gen24```
-* Anzeige der vorinstallierten  jobs mit ```crontab -l```
+* Wechsel auf user gen24 mit
+```bash 
+su - gen24
+```
+* Anzeige der vorinstallierten  jobs mit 
+```bash
+crontab -l
+```
 
 ![Bild](images/Pasted_image_20251030102201.png)
 
 *Hinweis:* Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
 
-```crontab -e```  
+```bash
+crontab -e
+```  
 # Anpassung der Web GUI & Gen24 Konfiguration
 
 Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt im WEBGUI erfolgen kann. Dieses schreibt die Konfigurationsparameter in die jeweilige Datei *.ini* wo aus Sicherheitsgründen zur Editierung ein  Passwort benötigt wird.
