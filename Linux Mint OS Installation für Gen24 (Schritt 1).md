@@ -3,7 +3,7 @@
 <!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
 ## Inhaltsverzeichnis
 - [Einleitung](#einleitung)
-- [Beispiel](#beispiel)
+- [Beispiel Umgebung](#beispiel-umgebung)
 - [Welche Themen umfasst diese Anleitung:](#welche-themen-umfasst-diese-anleitung)
 - [Nötige Vorbereitungen](#ntige-vorbereitungen)
     - [Empfohlene VM Einstellungen während der Installation:](#empfohlene-vm-einstellungen-whrend-der-installation)
@@ -17,20 +17,42 @@
   - [Bei QEMU empfiehlt es sich auch die "KVM Treiber" in Linux zu installieren: (optional)](#bei-qemu-empfiehlt-es-sich-auch-die-kvm-treiber-in-linux-zu-installieren-optional)
   - [Remote Desktop Installation für Windows RDP Zugriff (optional)](#remote-desktop-installation-fr-windows-rdp-zugriff-optional)
     - [Testen der RDP Erreichbarkeit:](#testen-der-rdp-erreichbarkeit)
-  - [Backup & RESTORE per TimeShift APPLIKATION](#backup-restore-per-timeshift-applikation)
+  - [Backup & RESTORE per TimeShift Applikation](#backup-restore-per-timeshift-applikation)
 - [Einfaches SAMBA Share für GEN24 Zugriff einrichten](#einfaches-samba-share-fr-gen24-zugriff-einrichten)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
+
+
 # Einleitung
 
-Dies ist die ausführlichen Installationsanleitung von Gen24 wird die Linux Mint (Debian - Ubuntu) Installation von Gen24 beschrieben.
+Dies ist die ausführliche Installationsanleitung für Gen24, in der die Linux-Mint-Installation beschrieben wird.
 
 Das Linux Mint Betriebssystem wurde auf einer virtuellen Maschine (QEMU - Linux VM) installiert. Diese Anleitung hilft auch bei der direkten Installation auf einer entsprechenden Hardware, wo eine andere Debian / Ubuntu Distribution bereits läuft, oder auch lauffähig ist. 
 
-Die OS Installation von weiteren Lösungen, wie die Installation auf einem Raspberry Pi oder in einer Docker Contrainer Umgebung werden hier nicht beschrieben, aber die Vorbereitung und Installation der hier beschriebenen GEN24 Installationsroutine läuft auch unter den alternativen OS Umgebungen, gleichermaßen ab.
-# Beispiel
+Die OS Installation von weiteren Lösungen, wie die Installation auf einem Raspberry Pi oder in einer Docker Container Umgebung werden hier nicht beschrieben, aber die Vorbereitung und Installation der hier beschriebenen GEN24 Installationsroutine läuft auch unter den alternativen OS Umgebungen, gleichermaßen ab.
+
+**Hauptschritte:** 
+
+1. **Start**
+2. **Vorbereitung & Planung**
+    - VM-Einstellungen festlegen (RAM, CPU, HDD, Netzwerk)
+    - Spezifische Daten sammeln (IP, User, Passwort, Hostname)
+3. **Linux Mint OS Basisinstallation**
+    - ISO herunterladen
+    - VM einrichten und booten
+    - Installation durchführen (Sprache, Layout, Partitionierung, User anlegen)
+4. **Optimierung für Gen24**
+    - Statische IP konfigurieren
+    - SSH aktivieren
+    - OS-Update durchführen
+    - Optional: KVM-Treiber installieren
+    - Optional: Remote Desktop einrichten
+5. **Backup & Restore einrichten**
+    - Timeshift Snapshot erstellen
+6. **Optional: Samba Share konfigurieren**
+# Beispiel Umgebung
 
 In meinem Beispiel wird Linux Mint in einer Virtualisierungsumgebung als Virtuelle Maschine (VM) installiert. Die Anleitung kann aber auch für andere, Ubuntu basierte Linux Varianten herangezogen werden.
 
@@ -38,7 +60,7 @@ Es soll u.a. auch Einsteigern die leichtere Möglichkeit geben, die Installation
 
 **Ich verwende folgende Umgebung dazu:**
 
-**Virtualisierungsumgebung**:  QEMU (aus UNRAID Server). Alternativen sind u.a. auch Proxxmox. oder Vitrual-Box oder ähnliche VM Umgebungen 
+**Virtualisierungsumgebung**:  QEMU (aus UNRAID Server). Alternativen sind u.a. auch Proxxmox. oder Virtual-Box oder ähnliche VM Umgebungen 
 **Betriebssystem:** Linux Mint in aktueller Version: Die Cinnamon Edition
 
 Warum verwende ich Linux Mint:
@@ -48,8 +70,8 @@ Warum verwende ich Linux Mint:
 * Einfache Backup / Snapshot Sicherung über OS Tools (Timeshift)
 * Remote Access per ssh 
 * Remote Desktop Zugriff über VNC, bzw. ich verwende "Remote Desktop" von Windows dafür
-* Nütze auch die VM Umgebung zur einfachen Sicherung. Vorteil die gesamte VM einfach auf eine andere Host- Umgebungen zu transferieren, und zentrale Steuerung; Nutzung von verfügbaren HW Ressourcen welche bereits 24/7 in Betrieb sind. (bei mir UNRAID, Alternativ jede NAS mit VM Umgebung (Proxmoxx; Synology uvm..)
-* Ich habe eine eigene "Testinstanz" als VM Clone erzeugt, um neue "Major und Minor Releases" von Gen24 austesten zu können, ohne Risiko eines Fehlers in meiner Produkt-Umgebung. 
+* Ich nütze auch die VM Umgebung zur einfachen Sicherung. Vorteil die gesamte VM einfach auf eine andere Host-Umgebungen zu transferieren, und zentrale Steuerung; Nutzung von verfügbaren HW Ressourcen welche bereits 24/7 in Betrieb sind. (bei mir UNRAID, Alternativ jede NAS mit VM Umgebung (Proxmox; Synology uvm..)
+* Ich habe eine eigene "Testinstanz" als VM Clone erzeugt, um neue "Major- und Minor-Releases" von Gen24 austesten zu können, ohne Risiko eines Fehlers in meiner Produkt-Umgebung. 
 # Welche Themen umfasst diese Anleitung:
 
 1) Nötige Vorbereitungen & Planung
@@ -62,13 +84,16 @@ Warum verwende ich Linux Mint:
 Hauptspeicher der VM: 4096 MB oder höher
 CPU Kern-Anzahl:  mind. 4 oder höher 
 HDD Space: 64GB
-Virtuelle Grafkkarte: QFX (best)
-Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB alternative reicht auch aus (intel, realtek ...))
-*) Die vmdisk Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
+Virtuelle Grafikkarte: QFX (best)
+Virtuelle Netzwerkkarte: virtio-net (oder jede andere 1GB Alternative reicht auch aus (intel, realtek ...))
+
+Die VMDisk-Größe könnte auch nur 32GB  sein, nur gibt es dadurch sehr wenig "Speicherplatzreserven" für laufende Backups aus der "Timeshift" APP.  Nach der initialen Einrichtung sind bei Linux Mint 22.2 noch ca. 49 GB verfügbar. (von initial 64GB). Bei initial nur "32GB" dann entsprechend weniger.
 
 ![Bild](images/Pasted_image_20251030101613.png)
 
-VMDISK Format: qcow2 *) Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Ausgangsbasis zur VMDISK Erstellung, Mit qcow2 wird realer HDD Space eingespart, mit leicht weniger I/O Performance was aber beim Gen24 sicher nicht ins Gewicht fällt.
+VMDISK Format: qcow2 
+
+*HINWEIS:* Bei meinem UNRAID verwende ich qcow2 (nicht raw) als Ausgangsbasis zur VMDISK Erstellung, Mit qcow2 wird realer HDD Space eingespart, mit leicht weniger I/O Performance was aber beim Gen24 sicher nicht ins Gewicht fällt.
 
 Hinweis: Die VMDISK Umgebung liegt bei mir auf einer schnellen NVME HDD.
 
@@ -87,7 +112,8 @@ CPU Kern-Anzahl:  **2**
 * **Erwünschter GEN24 User Name + Passwort:**
 	* default ist "gen24"; passwort ebenfalls "gen24"
 * Passwort für Änderung der Gen24 "Config Dateien" *_priv.ini* über GEN24 WEBGUI
-	* default ist **"0815"** *) Eine Änderung auf einen anderen PIN wird dringend empfohlen!
+	* default ist **"0815"** 
+	*HINWEIS:* Eine Änderung auf einen anderen PIN wird dringend empfohlen!
 * **Erwünschte Netzwerkparamete**r für die VM:
 	* "VM" HOST IP Adresse, Subnet Mask, Gateway und DNS Server Einträge
 	* Hostname der VM
@@ -112,9 +138,9 @@ Beispiel: "linuxmint-22.2-cinnamon-64bit.iso"
 ![Bild](images/Pasted_image_20251030101701.png)
 6) Gewünschtes Keyboard Layout auswählen
 ![Bild](images/Pasted_image_20251030101713.png)
-7) Multimedia Codes Treiber Installationauswählen, oder die Installation der Treiber offen lassen
+7) Multimedia Codes Treiber Installation auswählen, oder die Installation der Treiber offen lassen
 ![Bild](images/Pasted_image_20251030101727.png)
-8) Es kommt nun die Frage der Disk Installation. In Falle einer neuen Installation reicht das default Setup, wo der gesamt verfügbare HDD space formatieren wird (die 64GB der VMDISK) 
+8) Es kommt nun die Frage der Disk Installation. In Falle einer neuen Installation reicht das default Setup, wo der gesamt verfügbare HDD space formatiert wird (die 64GB der VMDISK) 
 ![Bild](images/Pasted_image_20251030101737.png)
 
 ![Bild](images/Pasted_image_20251030101742.png)
@@ -123,7 +149,8 @@ Beispiel: "linuxmint-22.2-cinnamon-64bit.iso"
 13) Nun die User Login Daten festlegen. 
 ![Bild](images/Pasted_image_20251030101759.png)
 
-TIP: Mit anklicken von "Log in automatically" erfolgt der automatische Log In als pvadmin beim Booten des PCs / der VM. Hie wähle ich jene Methode, wo die Passwort Eingabe zum Login gefordert wird. (=bessere Sicherheit vor unbefugtem Zugriff)
+TIP: Mit anklicken von "Log in automatically" erfolgt der automatische Log In als pvadmin beim Booten des PCs / der VM. Hier wähle ich jene Methode, wo die Passwort Eingabe zum Login immer erforderlich ist. (= Eine bessere Sicherheit vor unbefugtem Zugriff)
+
 ![Bild](images/Pasted_image_20251030101806.png)
 
 Nun wird Linux Mint installiert, und rebootet danach:
@@ -175,26 +202,26 @@ Nun mit APPLY bestätigen und die Linux VM erneut neu starten mit
 sudo reboot
 
 Nach dem Neustart sollte die neue statische IP ersichtlich sein. Über befehl 
-ifconfig -a 
+`ifconfig -a` 
 ![Bild](images/Pasted_image_20251030101925.png)
 
 Aus einem anderen Windows oder Linux Client kann nun die Erreichbarkeit mit Ping geprüft werden:
-ping 10.10.10.6
+`ping 10.10.10.6`
 
 ![Bild](images/Pasted_image_20251030101932.png)
 ## SSH Zugriff aktivieren
 
 Damit wir die kommende Installation besser handhaben können, empfiehlt es sich einen SSH Zugang einzurichten, um danach über ein Terminal Programm (siehe putty) direkt die Installation fortsetzen zu können. Das erleichtert die nachfolgende Installation über "COPY & PASTE" der kommenden Befehle. So öffnen wir nun das Terminal direkt in Linux Mint, um SSH einzurichten:
 
-sudo apt-get install openssh-server -y
+`sudo apt-get install openssh-server -y`
 
 Autostart des Services einrichten:
 
-sudo systemctl start ssh
-sudo systemctl enable ssh
+`sudo systemctl start ssh`
+`sudo systemctl enable ssh`
 
-Nun Linux Mint erneut sudneu starten. Dies mit dem Befehl:
-sudo reboot
+Nun Linux Mint erneut neu starten. Dies mit dem Befehl:
+`sudo reboot`
 
 Danach kann im bevorzugten Terminal Programm über ssh auf die Linux Mint installation zugegriffen werden. (bei mir ssh auf die IP Adresse "10.10.10.6"). Login per User: pvadmin + dem passwort:
 
@@ -205,18 +232,18 @@ Nun das OS auf den letzten Stand bringen. Dies mit den Befehlen im Terminal oder
 
 ![Bild](images/Pasted_image_20251030101947.png)
 
-sudo apt update
-sudo apt upgrade
+`sudo apt update`
+`sudo apt upgrade`
 
 Neustart mit reboot, nachdem das Upgrade durchlaufen wurde.
-sudo reboot
+`sudo reboot`
 
 ## Bei QEMU empfiehlt es sich auch die "KVM Treiber" in Linux zu installieren: (optional)
 
-apt update && apt -y install qemu-guest-agent
+`apt update && apt -y install qemu-guest-agent`
 
 Autostart des Services einrichten:
-systemctl enable --now qemu-guest-agent
+`systemctl enable --now qemu-guest-agent`
 
 Hinweis: Es kann sein, das im Zuge der Prozess Einrichtung über systemctl sehr oft zur "Authentication" Einrichtung das pvadmin passwort abgefragt wird. 
 ## Remote Desktop Installation für Windows RDP Zugriff (optional)
@@ -225,42 +252,42 @@ Wenn direkt über den Remote Desktop von u.a. "Windows 11 PRO" ein Fernzugriff e
 
 1) XRDP Packete installieren:
 
-sudo apt install xrdp xorgxrdp -y
+`sudo apt install xrdp xorgxrdp -y`
  
-2) Lokale Linux Firewall abändern, und RDP connections erlaufen:
+2) Lokale Linux Firewall abändern, und RDP connections erlauben:
 
-sudo ufw allow 3389/tcp
+`sudo ufw allow 3389/tcp`
    
  Autostart des Services einrichten:
   
-sudo systemctl enable xrdp
-sudo systemctl start xrdp
+`sudo systemctl enable xrdp`
+`sudo systemctl start xrdp`
 
 Nun müssen wir die remote Desktop Default Einstellungen für unseren pvadmin user einrichten.
 Unter dem "Cinnamon Desktop" gelten die folgenden Einstellungen
 
 Wir gehen in das home Verzeichnis von pvadmin (bei mir /home/pvadmin) über den Befehl
-cd 
+`cd` 
 und prüfen dies über
-pwd
+`pwd`
 
 ![Bild](images/Pasted_image_20251030101958.png)
 
 Danach legen wir eine .xsession datei an, und ändern die Berechtigung dafür über
 
-echo "cinnamon-session" > ~/.xsession
-chmod +x ~/.xsession
+`echo "cinnamon-session" > ~/.xsession`
+`chmod +x ~/.xsession`
 
 Nun starten wir das xrdp service neu:
-sudo systemctl restart xrdp
+`sudo systemctl restart xrdp`
 
 Prüfen ob das Service aktiv ist über
 
-sudo systemctl status xrdp (ABBRUCH der Session Abfrage mit "STRG+C")
+`sudo systemctl status xrdp` 
 
-WICHTIG: Bei der Verwendung von Remote Desktop darf nicht zeitgleich auch direkt über die VM von Linux Mint eingeloggt worden sein, sonst kann der Remote Desktop nicht aufgebaut werden.
+*Hinweis:* Ein Abbruch der damit geöffneten Session Abfrage ist mit "STRG+C" zu erreichen
 
-Es funktioniert nur, wenn man im LogIN Screen bleibt:
+*WICHTIG:* Bei der Verwendung von Remote Desktop darf nicht zeitgleich auch direkt über die VM von Linux Mint eingeloggt worden sein, sonst kann der Remote Desktop nicht aufgebaut werden. Es funktioniert nur, wenn man sich auf dem Client / der VM im "Log-IN" Welcome Screen befindet.
 ### Testen der RDP Erreichbarkeit:
 
 In Windows den RDP aufrufen: Darin die IP Adresse eintragen. 
@@ -273,8 +300,7 @@ Bestätigen mit Ja, eventuell gleich eine erneute Anfrage unterbinden
 ![Bild](images/Pasted_image_20251030102021.png)
 
 Danach kann auf den LinuxMint VM per RDP zugegriffen werden.
-
-## Backup & RESTORE per TimeShift APPLIKATION
+## Backup & RESTORE per TimeShift Applikation
 
 In diesem Stadium empfiehlt sich nun ein Backup vom derzeitigen Stand der VM. In Linux Mint selbst kann dies über TimeShift erfolgen. Oder man legt einen "Snapshot" über die VM Umgebung der gesamten VM an.
 
@@ -293,7 +319,7 @@ Nun einfach einen Snapshot über den "CREATE" Menübutton  starten..
 Sobald dieser Abgeschlossen ist, kann noch ein Kommentar eingefügt werden, um die Sicherung zu beschreiben.
 
 ![Bild](images/Pasted_image_20251030102045.png)
-HINWEIS: Sollte etwas nun schief laufen, kann zu dem jetzigen Zustand retour gewechselt werden, indem man Timeshift aufruft und im MENÜ den "RESTORE" Prozess startet. 
+*Hinweis:* Sollte etwas nun schief laufen, kann zu dem jetzigen Zustand retour gewechselt werden, indem man Timeshift aufruft und im MENÜ den Restore-Prozess startet. 
 
 Auch kann über "SCHEDULER" eine tägliche Sicherung eingerichtet werden. Besonders hilfreich für die GEN24 Datenbanken, welche über die Zeit wichtige Performance Daten der PV Benützung, beinhalten. (PV Historie; PV Auslastung usw..)
 
@@ -303,20 +329,25 @@ Dies über "Settings / SCHEDULER"
 
 # Einfaches SAMBA Share für GEN24 Zugriff einrichten
 
-Sollten Dateien aus der GEN24 heruntergeladen, direkt über externe Tools (notepad ++) in Windows editiert oder extern gesichert werden, kann die Einrichtung eines SAMBA Shares durchaus von Vorteil sein. 
+Sollten Dateien aus der GEN24 heruntergeladen, direkt über externe Tools (z.B: "notepad++") in Windows editiert oder extern gesichert werden, kann die Einrichtung eines SAMBA Shares durchaus von Vorteil sein. 
 
 Damit kann dann über Windows direkt auf das GEN24 Hauptverzeichnis zugegriffen werden.
 
 Quelle der Anleitung: https://forums.linuxmint.com/viewtopic.php?t=377372
 
-1) sudo apt install samba *) Samba Pakete installieren
-2) Nun SAMBA Passwort für PVAdmin setzen
-sudo smbpasswd -a pvadmin
-sudo smbpasswd -e pvadmin
+ Falls nicht schon vorab installiert, bedarf es der Samba Pakete. Hier der Befehl zur Installation:
+ 
+`sudo apt install samba` 
+
+Nun SAMBA Passwort für PVAdmin setzen:
+`sudo smbpasswd -a pvadmin`
+`sudo smbpasswd -e pvadmin`
 
 Danach mit nano die Samba Config Datei wie folgt erweitern:
 
-3) nano /etc/samba/smb.conf *) Bitte entsprechend deiner Konfiguration anpassen!
+`nano /etc/samba/smb.conf` 
+
+*HINWEIS:* Bitte entsprechend deiner Konfiguration in der smd.conf Datei anpassen!
 
 [sharename]
         comment = GEN24 Ladesteuerung
@@ -327,10 +358,11 @@ Danach mit nano die Samba Config Datei wie folgt erweitern:
         public = no
         writable = yes
 
-Einrichtung & Neustart des SMB Daemons
+Einrichtung & Neustart des SMB Prozesses über:
 
-4) sudo systemctl restart smbd 
+`sudo systemctl restart smbd` 
 
-Status Abfrage SAMBA
-5)  systemctl status smbd
+Danach kann der Status vom SMB abgefragt werden:
+
+`systemctl status smbd`
 

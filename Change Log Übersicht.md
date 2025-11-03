@@ -2,25 +2,28 @@
 <!-- TOC START -->
 <!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
 ## Inhaltsverzeichnis
-(Keine EintrÃ¤ge)
+    - [Version 0.3](#version-03)
+    - [Version 0.2](#version-02)
+    - [Initiale Version  0.1](#initiale-version-01)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-Version 0.2
+### Version 0.4
+Optimierung der Formatierung beider Anleitungen (Schritt 1 + 2). Ergänzung um das Inhaltsverzeichnis und Übersichtsdarstellung der nötigen Schritte
+### Version 0.3
 	- Autostart von Obsidian
-
-Version 0.2
-OPTIMIERUNG: Aufteilung nach Themengebiet (OS Installation & Gen24 Installation) 
+### Version 0.2
+OPTIMIERUNG: Aufteilung nach Themengebieten (OS Installation & Gen24 Installation) 
 
 ![Bild](images/Pasted_image_20251030132551.png)
 
 -------------------------------------------------
-Initiale Version  0.1
+### Initiale Version  0.1
 
-- Erstellung der ersten Schritt für Schritt Anleitung für Gen24 unter Linux Mint mit Screenshots
-- Obsidian als lokaler Markdown-Editor eingerichtet, da der Editor von Github viel zu limitiert und nicht intuitiv nutzbar ist.
-- Script Erstellung für Obsidian / Github Repo Automatic-Sync über Windows PowerShell
+- Erstellung der ersten Schritt-für-Schritt Anleitung für Gen24 unter Linux Mint mit Screenshots
+- Obsidian als lokaler Markdown-Editor eingerichtet, da der Editor von GitHub viel zu limitiert und nicht intuitiv nutzbar ist.
+- Script Erstellung für Obsidian / GitHub Repo Automatischer Sync über Windows PowerShell
 	- Github Wiki Markdown Datei Synchronisation
 	- Sync von gelöschten und neuen Bildern
 	- Korrekte Formatierung von OBSIDIAN & GitHub Markdown Formaten

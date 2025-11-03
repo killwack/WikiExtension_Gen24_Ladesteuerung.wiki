@@ -23,6 +23,8 @@
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
+
+
 # Einleitung
 
 Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.
@@ -30,12 +32,39 @@ Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux �
 Es soll u.a. auch Einsteigern die leichtere Möglichkeit geben, die Installation der von Wiggal entwickelten "GEN24 Ladesteuerung" einfacher zu meistern.
 
 Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem separaten Wiki Eintrag unter Schritt 1: [[Linux Mint OS Installation für Gen24 (Schritt 1)]] nachgelesen werden.
+
+Übersicht:
+
+- **Download des Installationsskripts**
+    - Per `curl` oder manuell via GitHub
+- **Individualisierung**
+    - User/Passwort anpassen
+    - Optional: Installationsvariablen ändern
+- **Skript ausführbar machen**
+    
+- **Skript starten**
+    - Pakete installieren
+    - Home-Verzeichnis festlegen
+    - IP-Adresse & Fronius-Passwort eingeben
+- **Installation abschließen**
+    - Python/PHP Pakete installiert
+    - Cronjobs eingerichtet
+- **Erster Zugriff auf WebGUI**
+    - Apache erreichbar
+    - WebGUI unter Port 2424 prüfen
+- **Cronjobs prüfen**
+    
+- **WebGUI & Konfiguration anpassen**
+    - INI-Dateien & config.php bearbeiten
+- **Optional: Updates durchführen**
+    - Main Release via Skript
+    - Minor/Beta via Git
 # Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script"
 
-In Github von Gen24 können wir das Installation-Script von Wiggal herunter laden. 
+In Github von Gen24 können wir das Installation-Script von Wiggal herunterladen. 
 ### Über Curl Befehl:
 
-Als User pvadmin aus dem Home Verzeichnis folgenden curl command absetzen:
+Als User pvadmin aus dem Home Verzeichnis folgenden curl-Befehl absetzen:
 
 ```
 curl https://raw.githubusercontent.com/wiggal/GEN24_Ladesteuerung/refs/heads/main/install_gen24.sh >install_gen24.sh
@@ -56,7 +85,7 @@ Danach laden wir uns das aktuellste install_gen24.sh script (Main Repository emp
 Danach sollte es im home user Verzeichnis vom Admin User "pvadmin" unter "Downloads" verfügbar sein.
 ## Nötige Individualisierung (Gen24 User; Passwort ...)
 
-Wenn man den im Skript vordefinierten "gen24" USER, dessen Passwort ändern möchte, ist dies vor dem Script start noch über den nano editor anzupassen.
+Wenn man den im Skript vordefinierten "gen24" USER, dessen Passwort ändern möchte, ist dies vor dem Scriptstart noch über den nano editor anzupassen.
 
 ![Bild](images/Pasted_image_20251030102112.png)
 
@@ -65,12 +94,12 @@ Was macht das Installation Script "install_gen24.sh"
 * prüft die Linux Distro, und lädt die für Gen24 nötigen Pakete der Linux Distribution herunter
 * prüft die Umgebung, zur Installation nötige Berechtigungen uvm.
 * legt den GEN24 User samt dem GEN24 Homeverzeichnis an
-* ladet und installiert den Gen24 Code aus github (derzeit immer das **Main Repository**)
-* konfiguriert und aktiviert die crontab Einstellungen im GEN24 User, welche die einzelnen Gen24 Scripta zeitlich über contab gesteuert, zyklisch aufrufen.
+* lädt und installiert den Gen24 Code aus github (derzeit immer das **Main Repository**)
+* konfiguriert und aktiviert die crontab Einstellungen im GEN24 User, welche die einzelnen Gen24 Scripta zeitlich über crontab gesteuert, zyklisch aufrufen.
 #### Optional: Anpassung der GEN24 Installationsvariablen:
 
 * **USERNAME="gen24"**  eigener User Name & Berechtigung für Gen24
-* **PASSWORD="gen24"** User Passwort für "gen24", wobei fas default passwort unbedingt geändert werden sollte
+* **PASSWORD="gen24"** User Passwort für "gen24", wobei das Default passwort unbedingt geändert werden sollte
 * **HOMEDIR="/home/gen24"**  Gen24 User Homeverzeichnis
 * **SHELL="/bin/bash"** Shell Type sollte nicht geändert werden
 * **REPO_URL**="https://github.com/wiggal/GEN24_Ladesteuerung.git"  Repository sollte nicht geändert werden
@@ -78,7 +107,7 @@ Was macht das Installation Script "install_gen24.sh"
 
 *HINWEIS:* Ich habe das DEFAULT Passwort für den User gen24 geändert, und alle sonstigen Einstellungen von Wiggal bei den obigen Default Werten belassen.
 
-Nun die gewünschten Parameter im Installation script anpassen und in Nano abspeichern **(STRG+X und danach die Änderungen mit Ja beantworten**)
+Nun die gewünschten Parameter im Installationsskript anpassen und in Nano abspeichern **(STRG+X und danach die Änderungen mit Ja beantworten**)
 
 Danach die Berechtigung des install scripts abändern, um dass script startbar zu machen:
 
@@ -94,11 +123,11 @@ Nachdem die Pakete installiert wurden wird das gewünschte Home Verzeichnis abge
 Hier empfiehlt es sich den Standard Vorschlag zu belassen: (Für /home/GEN24 **mit "n" beantworten**)
 ![Bild](images/Pasted_image_20251030102129.png)
 
-Nun wird die IP Adresse wie das "customer" passwort des Fonius WS abgefragt. 
-* Im meinem Beispiel wäre die Fronius IP Adresse: 10.10.10.230.
+Nun wird die IP Adresse wie das "Customer" Profil Passwort des Fonius WS abgefragt. 
+* In meinem Beispiel wäre die Fronius IP Adresse: 10.10.10.230.
 * Nun ebenfalls das "Customer" Passwort (nicht das Techniker! Passwort) eingeben
 
-Nachdem die Angaben vervollständigt wurden, kommt die letzte Abfrage zur Installation der Gen24 python scripte welche danach über die Einträge im contab time scheduler aufgerufen werden, und unter dem nun generierten Linux user "gen24" laufen.
+Nachdem die Angaben vervollständigt wurden, kommt die letzte Abfrage zur Installation der Gen24 python scripte welche danach über die Einträge im contab-Zeitplaner aufgerufen werden, und unter dem nun generierten Linux user "gen24" laufen.
 
 ![Bild](images/Pasted_image_20251030102135.png)
 
@@ -170,7 +199,7 @@ Die wichtigsten Parameter im config.php, welches im Unterverzeichnis "html" lieg
 
 ### MAIN RELEASE (Update über Install_Script)
 
-Sobald eine Änderung im Main Repostory stattfindet (MAIN RELEASE), kann dies über den erneuten Aufruf des "install scripts" erfolgen. 
+Sobald eine Änderung im Main Repository stattfindet (MAIN RELEASE), kann dies über den erneuten Aufruf des "install scripts" erfolgen. 
 ### Minor oder Beta RELEASE Update (Manuell, per git Befehle)
 
 Sollte ein Update auf eine "Minor / Beta" Version nötig sein, welche noch nicht im MAIN Repository liegt, kann das Update manuell erfolgen. 
@@ -183,10 +212,10 @@ Sollte ein Update auf eine "Minor / Beta" Version nötig sein, welche noch nicht
 
 Die wichtigsten git Befehle sind dabei:
 
-* ```git status``` Anzeige der aktuellen REPO über Befehl*
-* ```git fetch```   zeigt alle verfügbaren REPOs an*
+* ```git status``` Anzeige der aktuellen REPO über den Befehl status
+* ```git fetch```   zeigt alle verfügbaren REPOs an
 * ```git checkout v0.38.8``` wechselt in diesem Beispiel auf die REPO Version v.0.38.8
-* ```git checkout main``` wechselt auf die "MAIN" Repo von Gen24*
+* ```git checkout main``` wechselt auf die "MAIN" Repo von Gen24
 * ```git pull``` Zieht den "geänderten Code" aus der zuvor "aus-gecheckten" REPO
 
 Tipp: Dateien die zukünftig nicht mehr überschrieben werden sollen (z.B. weatherData.sqlite) könnten in die Datei .gitignore aufgenommen werden.
@@ -197,7 +226,7 @@ Tipp: Dateien die zukünftig nicht mehr überschrieben werden sollen (z.B. weath
 
 ![Bild](images/Pasted_image_20251030102240.png)
 
-3) "Aus-checken" in die gewünschte Version 0.38.8 mit ```git checkout``` 
+3) "Auschecken" in die gewünschte Version 0.38.8 mit ```git checkout``` 
 
 ![Bild](images/Pasted_image_20251030102244.png)
 
