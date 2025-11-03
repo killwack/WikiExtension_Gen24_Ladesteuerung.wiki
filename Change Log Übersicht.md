@@ -1,26 +1,16 @@
 <!-- markdownlint-disable -->
 <!-- TOC START -->
 <!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
-## Inhaltsverzeichnis
-    - [Version 0.4](#version-04)
-    - [Version 0.3](#version-03)
-    - [Version 0.2](#version-02)
-    - [Initiale Version  0.1](#initiale-version-01)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
-<!-- AUTOGENERATE TOC: YES -->
-
-
-
-
-
-
-
+<!-- AUTOGENERATE TOC: NO-->
 ### Version 0.4
-Optimierung der Formatierung beider Anleitungen (Schritt 1 + 2). Ergänzung um das Inhaltsverzeichnis und Übersichtsdarstellung der nötigen Schritte
+* Optimierung der Formatierung beider Anleitungen (Schritt 1 + 2)
+* Ergänzung um das Inhaltsverzeichnis und Übersichtsdarstellung der nötigen Schritte
+* Copy/Paste Formatierung aller Befehle
 ### Version 0.3
-	- Autostart von Obsidian
+* Autostart von Obsidian
 ### Version 0.2
 OPTIMIERUNG: Aufteilung nach Themengebieten (OS Installation & Gen24 Installation) 
 

@@ -6,7 +6,7 @@
 # Beispiele:
 # - Einzelne Markdown-Dateien ausschließen:
 _Footer.md
-Change Log Overview.md
+Change Log Übersicht.md
 Home.md
 #
 # - Ganze Ordner ausschließen (nur Ordnernamen, keine Pfade):
