@@ -24,10 +24,6 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
-
-
-
-
 # Einleitung
 
 Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.
@@ -69,7 +65,7 @@ In Github von Gen24 können wir das Installation-Script von Wiggal herunterladen
 
 Als User pvadmin aus dem Home Verzeichnis folgenden curl-Befehl absetzen:
 
-```
+```bash
 curl https://raw.githubusercontent.com/wiggal/GEN24_Ladesteuerung/refs/heads/main/install_gen24.sh >install_gen24.sh
 ```
 
@@ -114,7 +110,9 @@ Nun die gewünschten Parameter im Installationsskript anpassen und in Nano abspe
 
 Danach die Berechtigung des install scripts abändern, um dass script startbar zu machen:
 
-```chmod 755 ./install_gen24.sh```
+```bash
+chmod 755 ./install_gen24.sh
+```
 
 Danach das script mit ./install_gen24.sh starten und die Angaben im script folgen
 
@@ -211,7 +209,9 @@ Sollte ein Update auf eine "Minor / Beta" Version nötig sein, welche noch nicht
 (besonders wichtig sind alle SQL Datenbank Dateien, da diese eure gesamte Historie & aktuellsten Prognose Werte beinhalten)
 
 Über User Gen24, in das Verzeichnis /home/GEN24 gehen
-```cd /home/GEN24```
+```bash
+cd /home/GEN24
+```
 
 Die wichtigsten git Befehle sind dabei:
 
@@ -225,14 +225,23 @@ Tipp: Dateien die zukünftig nicht mehr überschrieben werden sollen (z.B. weath
 # BEISPIEL: Update von 0.38.7 auf 0.38.8
 
 1) Wechsel in das Gen24 Verzeichnis.
-2) Prüfen der aktuellen Version mit ```git status``` 
+2) Prüfen der aktuellen Version mit 
+```bash 
+git status
+``` 
 
 ![Bild](images/Pasted_image_20251030102240.png)
 
-3) "Auschecken" in die gewünschte Version 0.38.8 mit ```git checkout``` 
+3) "Auschecken" in die gewünschte Version 0.38.8 mit 
+```bash 
+git checkout
+``` 
 
 ![Bild](images/Pasted_image_20251030102244.png)
 
-4) Update des Codes mit ```git pull```
+4) Update des Codes mit 
+```bash 
+git pull
+```
 
 Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
