@@ -1,3 +1,12 @@
+<!-- markdownlint-disable -->
+<!-- TOC START -->
+<!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
+## Inhaltsverzeichnis
+(Keine EintrÃ¤ge)
+<!-- TOC END -->
+<!-- markdownlint-enable -->
+
+<!-- AUTOGENERATE TOC: YES -->
 Version 0.2
 	- Autostart von Obsidian
 

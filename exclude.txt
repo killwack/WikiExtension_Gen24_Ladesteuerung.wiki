@@ -1,6 +1,21 @@
-﻿# exclude.txt - Liste der auszuschlieÃŸenden Dateien/Ordner
-# Jede Zeile: Dateiname oder Ordnername
-# Beispiel:
+# exclude.txt - Konfigurierbare Ausschlussliste für sync_wiki_v1.6.ps1
+#
+# Jede Zeile repräsentiert eine Datei oder einen Ordner, der vom Skript ausgeschlossen wird.
+# Kommentare beginnen mit '#' und werden ignoriert.
+#
+# Beispiele:
+# - Einzelne Markdown-Dateien ausschließen:
 _Footer.md
 Change Log Overview.md
-Ordnername
+Home.md
+#
+# - Ganze Ordner ausschließen (nur Ordnernamen, keine Pfade):
+#archive
+#drafts
+#
+# - Weitere Hinweise:
+#   - Groß-/Kleinschreibung wird berücksichtigt.
+#   - Leere Zeilen werden ignoriert.
+#   - Verwenden Sie keine Wildcards (*), nur exakte Namen.
+#
+# Ende der Beispiel-Datei

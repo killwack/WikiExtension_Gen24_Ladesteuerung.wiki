@@ -1,3 +1,28 @@
+<!-- markdownlint-disable -->
+<!-- TOC START -->
+<!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
+## Inhaltsverzeichnis
+- [Einleitung](#einleitung)
+- [Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script"](#installation-der-gen24-ladesteuerung-per-gen24-installation-script)
+    - [Über Curl Befehl:](#ber-curl-befehl)
+    - [Oder manuell als Download:](#oder-manuell-als-download)
+  - [Nötige Individualisierung (Gen24 User; Passwort ...)](#ntige-individualisierung-gen24-user-passwort)
+      - [Optional: Anpassung der GEN24 Installationsvariablen:](#optional-anpassung-der-gen24-installationsvariablen)
+- [Erster Zugriff auf die GEN24 Ladesteuerung WEBGUI:](#erster-zugriff-auf-die-gen24-ladesteuerung-webgui)
+  - [Nun prüfen wir die angelegten Cronjobs im user gen24](#nun-prfen-wir-die-angelegten-cronjobs-im-user-gen24)
+- [Anpassung der Web GUI & Gen24 Konfiguration](#anpassung-der-web-gui-gen24-konfiguration)
+  - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
+  - [Kurzbeschreibung der wichtigsten "INI" Dateien:](#kurzbeschreibung-der-wichtigsten-ini-dateien)
+  - [Konfiguration der WEBGUI über config.php](#konfiguration-der-webgui-ber-configphp)
+- [Weitere TIPPS & TRICKS:](#weitere-tipps-tricks)
+  - [Install Script & GITHUB Update Tipps:](#install-script-github-update-tipps)
+    - [MAIN RELEASE (Update über Install_Script)](#main-release-update-ber-installscript)
+    - [Minor oder Beta RELEASE Update (Manuell, per git Befehle)](#minor-oder-beta-release-update-manuell-per-git-befehle)
+- [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
+<!-- TOC END -->
+<!-- markdownlint-enable -->
+
+<!-- AUTOGENERATE TOC: YES -->
 # Einleitung
 
 Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.

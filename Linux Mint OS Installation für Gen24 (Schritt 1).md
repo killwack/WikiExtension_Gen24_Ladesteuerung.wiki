@@ -1,3 +1,28 @@
+<!-- markdownlint-disable -->
+<!-- TOC START -->
+<!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
+## Inhaltsverzeichnis
+- [Einleitung](#einleitung)
+- [Beispiel](#beispiel)
+- [Welche Themen umfasst diese Anleitung:](#welche-themen-umfasst-diese-anleitung)
+- [Nötige Vorbereitungen](#ntige-vorbereitungen)
+    - [Empfohlene VM Einstellungen während der Installation:](#empfohlene-vm-einstellungen-whrend-der-installation)
+    - [Empfohlene VM Einstellungen im Betrieb](#empfohlene-vm-einstellungen-im-betrieb)
+    - [Weitere spezifische Daten, welche zur Installation nötig sind.:](#weitere-spezifische-daten-welche-zur-installation-ntig-sind)
+- [Linux Mint - OS Basis-Installation in der VM](#linux-mint---os-basis-installation-in-der-vm)
+- [Linux Mint - Optimierung für Gen24 Ladesteuerung](#linux-mint---optimierung-fr-gen24-ladesteuerung)
+  - [Einrichten einer statischen IP Adresse](#einrichten-einer-statischen-ip-adresse)
+  - [SSH Zugriff aktivieren](#ssh-zugriff-aktivieren)
+  - [Linux Mint OS Update](#linux-mint-os-update)
+  - [Bei QEMU empfiehlt es sich auch die "KVM Treiber" in Linux zu installieren: (optional)](#bei-qemu-empfiehlt-es-sich-auch-die-kvm-treiber-in-linux-zu-installieren-optional)
+  - [Remote Desktop Installation für Windows RDP Zugriff (optional)](#remote-desktop-installation-fr-windows-rdp-zugriff-optional)
+    - [Testen der RDP Erreichbarkeit:](#testen-der-rdp-erreichbarkeit)
+  - [Backup & RESTORE per TimeShift APPLIKATION](#backup-restore-per-timeshift-applikation)
+- [Einfaches SAMBA Share für GEN24 Zugriff einrichten](#einfaches-samba-share-fr-gen24-zugriff-einrichten)
+<!-- TOC END -->
+<!-- markdownlint-enable -->
+
+<!-- AUTOGENERATE TOC: YES -->
 # Einleitung
 
 Dies ist die ausführlichen Installationsanleitung von Gen24 wird die Linux Mint (Debian - Ubuntu) Installation von Gen24 beschrieben.
