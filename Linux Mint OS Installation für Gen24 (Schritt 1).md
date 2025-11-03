@@ -23,13 +23,6 @@
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
-
-
-
-
-
-
 # Einleitung
 
 Dies ist die ausführliche Installationsanleitung für Gen24, in der die Linux-Mint-Installation beschrieben wird.
@@ -207,26 +200,38 @@ Nun mit APPLY bestätigen und die Linux VM erneut neu starten mit
 sudo reboot
 
 Nach dem Neustart sollte die neue statische IP ersichtlich sein. Über befehl 
-`ifconfig -a` 
+```bash 
+ifconfig -a
+``` 
 ![Bild](images/Pasted_image_20251030101925.png)
 
 Aus einem anderen Windows oder Linux Client kann nun die Erreichbarkeit mit Ping geprüft werden:
-`ping 10.10.10.6`
+```bash 
+ping 10.10.10.6
+``` 
 
 ![Bild](images/Pasted_image_20251030101932.png)
 ## SSH Zugriff aktivieren
 
 Damit wir die kommende Installation besser handhaben können, empfiehlt es sich einen SSH Zugang einzurichten, um danach über ein Terminal Programm (siehe putty) direkt die Installation fortsetzen zu können. Das erleichtert die nachfolgende Installation über "COPY & PASTE" der kommenden Befehle. So öffnen wir nun das Terminal direkt in Linux Mint, um SSH einzurichten:
 
-`sudo apt-get install openssh-server -y`
+```bash 
+sudo apt-get install openssh-server -y
+```
 
 Autostart des Services einrichten:
 
-`sudo systemctl start ssh`
-`sudo systemctl enable ssh`
+```bash 
+sudo systemctl start ssh
+```
+```bash
+sudo systemctl enable ssh
+```
 
 Nun Linux Mint erneut neu starten. Dies mit dem Befehl:
-`sudo reboot`
+```bash 
+sudo reboot
+```
 
 Danach kann im bevorzugten Terminal Programm über ssh auf die Linux Mint installation zugegriffen werden. (bei mir ssh auf die IP Adresse "10.10.10.6"). Login per User: pvadmin + dem passwort:
 
@@ -237,18 +242,28 @@ Nun das OS auf den letzten Stand bringen. Dies mit den Befehlen im Terminal oder
 
 ![Bild](images/Pasted_image_20251030101947.png)
 
-`sudo apt update`
-`sudo apt upgrade`
+```bash 
+sudo apt update
+```
+```bash 
+sudo apt upgrade
+```
 
 Neustart mit reboot, nachdem das Upgrade durchlaufen wurde.
-`sudo reboot`
+```bash 
+sudo reboot
+```
 
 ## Bei QEMU empfiehlt es sich auch die "KVM Treiber" in Linux zu installieren: (optional)
 
-`apt update && apt -y install qemu-guest-agent`
+```bash 
+apt update && apt -y install qemu-guest-agent
+```
 
 Autostart des Services einrichten:
-`systemctl enable --now qemu-guest-agent`
+```bash 
+systemctl enable --now qemu-guest-agent
+```
 
 Hinweis: Es kann sein, das im Zuge der Prozess Einrichtung über systemctl sehr oft zur "Authentication" Einrichtung das pvadmin passwort abgefragt wird. 
 ## Remote Desktop Installation für Windows RDP Zugriff (optional)
@@ -257,38 +272,58 @@ Wenn direkt über den Remote Desktop von u.a. "Windows 11 PRO" ein Fernzugriff e
 
 1) XRDP Packete installieren:
 
-`sudo apt install xrdp xorgxrdp -y`
+```bash 
+sudo apt install xrdp xorgxrdp -y
+```
  
 2) Lokale Linux Firewall abändern, und RDP connections erlauben:
 
-`sudo ufw allow 3389/tcp`
+```bash 
+sudo ufw allow 3389/tcp
+```
    
  Autostart des Services einrichten:
   
-`sudo systemctl enable xrdp`
-`sudo systemctl start xrdp`
+```bash 
+sudo systemctl enable xrdp
+```
+```bash 
+sudo systemctl start xrdp
+```
 
 Nun müssen wir die remote Desktop Default Einstellungen für unseren pvadmin user einrichten.
 Unter dem "Cinnamon Desktop" gelten die folgenden Einstellungen
 
 Wir gehen in das home Verzeichnis von pvadmin (bei mir /home/pvadmin) über den Befehl
-`cd` 
+```bash 
+cd
+```
 und prüfen dies über
-`pwd`
+```bash 
+pwd
+```
 
 ![Bild](images/Pasted_image_20251030101958.png)
 
 Danach legen wir eine .xsession datei an, und ändern die Berechtigung dafür über
 
-`echo "cinnamon-session" > ~/.xsession`
-`chmod +x ~/.xsession`
+```bash 
+echo "cinnamon-session" > ~/.xsession
+```
+```bash 
+chmod +x ~/.xsession
+```
 
 Nun starten wir das xrdp service neu:
-`sudo systemctl restart xrdp`
+```bash 
+sudo systemctl restart xrdp
+```
 
 Prüfen ob das Service aktiv ist über
 
-`sudo systemctl status xrdp` 
+```bash 
+sudo systemctl status xrdp
+```
 
 *Hinweis:* Ein Abbruch der damit geöffneten Session Abfrage ist mit "STRG+C" zu erreichen
 
@@ -342,15 +377,23 @@ Quelle der Anleitung: https://forums.linuxmint.com/viewtopic.php?t=377372
 
  Falls nicht schon vorab installiert, bedarf es der Samba Pakete. Hier der Befehl zur Installation:
  
-`sudo apt install samba` 
+```bash 
+sudo apt install samba
+```
 
 Nun SAMBA Passwort für PVAdmin setzen:
-`sudo smbpasswd -a pvadmin`
-`sudo smbpasswd -e pvadmin`
+```bash 
+sudo smbpasswd -a pvadmin
+```
+```bash 
+sudo smbpasswd -e pvadmin
+```
 
 Danach mit nano die Samba Config Datei wie folgt erweitern:
 
-`nano /etc/samba/smb.conf` 
+```bash 
+nano /etc/samba/smb.conf
+```
 
 *HINWEIS:* Bitte entsprechend deiner Konfiguration in der smd.conf Datei anpassen!
 
@@ -368,9 +411,13 @@ Danach mit nano die Samba Config Datei wie folgt erweitern:
 
 Einrichtung & Neustart des SMB Prozesses über:
 
-`sudo systemctl restart smbd` 
+```bash 
+sudo systemctl restart smbd
+```
 
 Danach kann der Status vom SMB abgefragt werden:
 
-`systemctl status smbd`
+```bash 
+systemctl status smbd
+```
 
