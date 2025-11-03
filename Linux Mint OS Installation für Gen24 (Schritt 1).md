@@ -28,6 +28,9 @@
 
 
 
+
+
+
 # Einleitung
 
 Dies ist die ausführliche Installationsanleitung für Gen24, in der die Linux-Mint-Installation beschrieben wird.
