@@ -27,6 +27,7 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
+
 # Einleitung
 
 Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.
@@ -162,7 +163,7 @@ su - gen24
 crontab -l
 ```
 
-![Bild](images/Pasted_image_20251030102201.png)
+![Pasted image 20251112094126.png](images/Pasted%20image%2020251112094126.png)
 # Anpassung der Web GUI & Gen24 Konfiguration
 
 Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt im WEBGUI erfolgen kann. Dieses schreibt die Konfigurationsparameter in die jeweilige Datei *.ini* wo aus Sicherheitsgründen zur Editierung ein  Passwort benötigt wird.
