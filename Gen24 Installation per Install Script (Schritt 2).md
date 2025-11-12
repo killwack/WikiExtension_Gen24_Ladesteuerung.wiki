@@ -27,7 +27,6 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
-
 # Einleitung
 
 Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.
@@ -224,6 +223,11 @@ Add Folder anklicken, und auf OK drücken.
 Danach "Öffnen" drücken. Nun sollte das Verzeichnis in der Auswahl angezeigt werden. Nun noch "+" anklicken, um das /home/GEN24/ Verzeichnis zukünftig in den Backups zu inkludieren.
 
 ![Pasted image 20251111185040.png](images/Pasted%20image%2020251111185040.png)
+
+So könnte dann die Backup-Snapshot Methode bei Änderungen von Gen24 oder dem Linux Mint Betriebssystem zur Anwendung kommen:
+
+![Pasted image 20251112084344.png](images/Pasted%20image%2020251112084344.png)
+
 # Weitere TIPPS & TRICKS:
 
 ## Änderung von gen24 Crontab Einträgen
