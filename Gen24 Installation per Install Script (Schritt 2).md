@@ -14,21 +14,18 @@
   - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
   - [Kurzbeschreibung der wichtigsten "INI" Dateien:](#kurzbeschreibung-der-wichtigsten-ini-dateien)
   - [Konfiguration der WEBGUI über config.php](#konfiguration-der-webgui-ber-configphp)
+  - [Erweiterte Sicherung der GEN24 Installation über TimeShift (in Linux Mint)](#erweiterte-sicherung-der-gen24-installation-ber-timeshift-in-linux-mint)
 - [Weitere TIPPS & TRICKS:](#weitere-tipps-tricks)
+  - [Änderung von gen24 Crontab Einträgen](#nderung-von-gen24-crontab-eintrgen)
+  - [Manueller Aufruf von gen24 scripts.](#manueller-aufruf-von-gen24-scripts)
   - [Install Script & GITHUB Update Tipps:](#install-script-github-update-tipps)
     - [MAIN RELEASE (Update über Install_Script)](#main-release-update-ber-installscript)
     - [Minor oder Beta RELEASE Update (Manuell, per git Befehle)](#minor-oder-beta-release-update-manuell-per-git-befehle)
-- [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
+    - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
-
-
-
-
-
 
 
 # Einleitung
@@ -167,12 +164,6 @@ crontab -l
 ```
 
 ![Bild](images/Pasted_image_20251030102201.png)
-
-*Hinweis:* Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
-
-```bash
-crontab -e
-```  
 # Anpassung der Web GUI & Gen24 Konfiguration
 
 Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt im WEBGUI erfolgen kann. Dieses schreibt die Konfigurationsparameter in die jeweilige Datei *.ini* wo aus Sicherheitsgründen zur Editierung ein  Passwort benötigt wird.
@@ -207,9 +198,62 @@ Die wichtigsten Parameter im config.php, welches im Unterverzeichnis "html" lieg
 
 ![Bild](images/Pasted_image_20251030102225.png)
 
--------------------------
+Danach können alle weiteren GEN24 Einstellungen über die WEB-GUI vorgenommen werden.
+In diesem Beispiel ist die WEBGUI über IP: und Port 2424  http://10.10.10.6:2424 erreichbar.
 
+-------------------------
+## Erweiterte Sicherung der GEN24 Installation über TimeShift (in Linux Mint)
+
+Sobald die Installation und Konfiguration der Gen24 Ladesteuerung abgeschlossen ist, sollte das TimeShift Backup so erweitert werden, das auch das /home/GEN24 Verzeichnis im Backup eingeschlossen wird.
+
+Wie im Bild erkenntlich, kann dies im Settings Menü unter Filters (Filter) eingefügt werden, indem man wie hier beschrieben einstellt:
+
+![Pasted image 20251111184613.png](images/Pasted%20image%2020251111184613.png)
+
+Add Folder anklicken, und auf OK drücken.
+
+![Pasted image 20251111185201.png](images/Pasted%20image%2020251111185201.png)
+Über "andere Lokationen" den Computer auswählen, und in das Verzeichnis /home/GEN24 wechseln.
+
+![Pasted image 20251111184722.png](images/Pasted%20image%2020251111184722.png)
+
+![Pasted image 20251111184754.png](images/Pasted%20image%2020251111184754.png)
+
+![Pasted image 20251111184901.png](images/Pasted%20image%2020251111184901.png)
+
+Danach "Öffnen" drücken. Nun sollte das Verzeichnis in der Auswahl angezeigt werden. Nun noch "+" anklicken, um das /home/GEN24/ Verzeichnis zukünftig in den Backups zu inkludieren.
+
+![Pasted image 20251111185040.png](images/Pasted%20image%2020251111185040.png)
 # Weitere TIPPS & TRICKS:
+
+## Änderung von gen24 Crontab Einträgen
+
+Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
+
+```bash
+crontab -e
+```  
+
+![Pasted image 20251112074351.png](images/Pasted%20image%2020251112074351.png)
+
+Danach werden die aktiven crontab befehle angezeigt, und können direkt verändert werden. Mit der Taste STRG+X und der Aufforderung zum Speichern mit "Y" werden alle Änderungen sofort aktiviert.
+
+Ein erneutes Anzeigen der aktivierten Crontab Einträge erfolgt mit
+```bash
+crontab -l
+``` 
+
+## Manueller Aufruf von gen24 scripts.
+
+Für Testzwecke ist es nach Konfigurationsänderungen oft hilfreich, die GEN24 script manuell aufzurufen, um nicht auf die Zyklen der contrab Aufrufe warten zu müssen. Hier einfach den "absoluten" Pfad des gewünschten Scripts als gen24 user aufrufen:
+
+Beispiel: 
+* /home/GEN24/start_PythonScript.sh EnergyController.py logging  
+* /home/GEN24/start_PythonScript.sh EnergyController.py schreiben 
+
+Hinweis: 
+* Im "logging" Modus werden keine Steuer-Commandos an den Wechselrichter gesendet
+* Im "schreiben" Modus sendet das Gen24 Script die Steuer-Commandos an den Wechselrichter
 
 ## Install Script & GITHUB Update Tipps:
 
@@ -237,7 +281,7 @@ Die wichtigsten git Befehle sind dabei:
 * ```git pull``` Zieht den "geänderten Code" aus der zuvor "aus-gecheckten" REPO
 
 Tipp: Dateien die zukünftig nicht mehr überschrieben werden sollen (z.B. weatherData.sqlite) könnten in die Datei .gitignore aufgenommen werden.
-# BEISPIEL: Update von 0.38.7 auf 0.38.8
+### BEISPIEL: Update von 0.38.7 auf 0.38.8
 
 1) Wechsel in das Gen24 Verzeichnis.
 2) Prüfen der aktuellen Version mit 
@@ -249,7 +293,7 @@ git status
 
 3) "Auschecken" in die gewünschte Version 0.38.8 mit 
 ```bash 
-git checkout
+git checkout v0.38.8
 ``` 
 
 ![Bild](images/Pasted_image_20251030102244.png)

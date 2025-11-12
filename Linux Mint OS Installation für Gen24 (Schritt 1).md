@@ -25,12 +25,6 @@
 <!-- AUTOGENERATE TOC: YES -->
 
 
-
-
-
-
-
-
 # Einleitung
 
 Dies ist die ausführliche Installationsanleitung für Gen24, in der die Linux-Mint-Installation beschrieben wird.
@@ -375,6 +369,7 @@ Dies über "Settings / SCHEDULER"
 
 ![Bild](images/Pasted_image_20251030102050.png)
 
+*HINWEIS:* Um auch das GEN24 Homeverzeichnis zu sichern, bedarf es einer weiteren Einstellung welche erst nach Abschluss der GEN24 Installation (Siehe [[Gen24 Installation per Install Script (Schritt 2)]] ) eingerichtet werden kann.
 # Einfaches SAMBA Share für GEN24 Zugriff einrichten
 
 Sollten Dateien aus der GEN24 heruntergeladen, direkt über externe Tools (z.B: "notepad++") in Windows editiert oder extern gesichert werden, kann die Einrichtung eines SAMBA Shares durchaus von Vorteil sein. 
