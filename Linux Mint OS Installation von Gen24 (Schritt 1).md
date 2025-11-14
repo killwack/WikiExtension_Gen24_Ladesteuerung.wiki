@@ -6,7 +6,7 @@
 - [Beispiel Umgebung](#beispiel-umgebung)
 - [Welche Themen umfasst diese Anleitung:](#welche-themen-umfasst-diese-anleitung)
 - [Notwendige Vorbereitungen](#notwendige-vorbereitungen)
-    - [Empfohlene VM Einstellungen während der Installation:](#empfohlene-vm-einstellungen-whrend-der-installation)
+    - [Empfohlene VM Einstellungen zur Installation:](#empfohlene-vm-einstellungen-zur-installation)
     - [Empfohlene VM Einstellungen im Betrieb](#empfohlene-vm-einstellungen-im-betrieb)
     - [Weitere spezifische Daten zur Installation:](#weitere-spezifische-daten-zur-installation)
 - [Linux Mint - OS Basis-Installation in der VM](#linux-mint---os-basis-installation-in-der-vm)

@@ -4,7 +4,7 @@
 ## Inhaltsverzeichnis
 - [Einleitung](#einleitung)
 - [Installation per GEN24 "Installation-Script"](#installation-per-gen24-installation-script)
-    - [Über Curl Befehl:](#ber-curl-befehl)
+    - [Per Curl Befehl:](#per-curl-befehl)
     - [Oder manuell als Download:](#oder-manuell-als-download)
   - [Zu treffende Individualisierung (Gen24 User; Passwort ...)](#zu-treffende-individualisierung-gen24-user-passwort)
       - [Optional: Anpassung der GEN24 Installationsvariablen:](#optional-anpassung-der-gen24-installationsvariablen)
@@ -26,6 +26,7 @@
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
+
 
 
 # Einleitung
@@ -65,7 +66,7 @@ Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem 
 # Installation per GEN24 "Installation-Script"
 
 In Github von Gen24 können wir das Installation-Script von Wiggal herunterladen. 
-### Über Curl Befehl:
+### Per Curl Befehl:
 
 Als User pvadmin aus dem Home Verzeichnis folgenden curl-Befehl absetzen:
 
