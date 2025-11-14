@@ -17,12 +17,14 @@
   - [KVM Treiber Installation: (optional)](#kvm-treiber-installation-optional)
   - [Remote Desktop Installation (optional)](#remote-desktop-installation-optional)
     - [Testen der RDP Erreichbarkeit:](#testen-der-rdp-erreichbarkeit)
-  - [Backup & RESTORE per TimeShift Applikation](#backup-restore-per-timeshift-applikation)
+  - [Backup wie RESTORE per TimeShift Applikation](#backup-wie-restore-per-timeshift-applikation)
 - [Einfaches SAMBA Share zum GEN24 Datei-Zugriff](#einfaches-samba-share-zum-gen24-datei-zugriff)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
+
+
 
 
 
@@ -345,7 +347,7 @@ Bestätigen mit Ja, eventuell gleich eine erneute Anfrage unterbinden
 ![Bild](images/Pasted_image_20251030102021.png)
 
 Danach kann auf den LinuxMint VM per RDP zugegriffen werden.
-## Backup & RESTORE per TimeShift Applikation
+## Backup wie RESTORE per TimeShift Applikation
 
 In diesem Stadium empfiehlt sich nun ein Backup vom derzeitigen Stand der VM. In Linux Mint selbst kann dies über TimeShift erfolgen. Oder man legt einen "Snapshot" über die VM Umgebung der gesamten VM an.
 
