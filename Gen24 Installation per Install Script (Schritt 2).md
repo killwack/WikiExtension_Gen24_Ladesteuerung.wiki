@@ -3,22 +3,22 @@
 <!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
 ## Inhaltsverzeichnis
 - [Einleitung](#einleitung)
-- [Installation per GEN24 "Installation-Script"](#installation-per-gen24-installation-script)
+- [Installation per GEN24 Installation-Script](#installation-per-gen24-installation-script)
     - [Per Curl Befehl](#per-curl-befehl)
     - [Alternativ manuell per Download](#alternativ-manuell-per-download)
   - [Vorbereitung individueller Einstellungen](#vorbereitung-individueller-einstellungen)
-      - [Optional: Anpassung der GEN24 Installationsvariablen:](#optional-anpassung-der-gen24-installationsvariablen)
+      - [Anpassung der GEN24 Installationsvariablen](#anpassung-der-gen24-installationsvariablen)
 - [Erster Zugriff auf das GEN24 WebGUI](#erster-zugriff-auf-das-gen24-webgui)
   - [Testen der angelegten Cronjobs](#testen-der-angelegten-cronjobs)
-- [Anpassung der WebGUI & Gen24 Konfiguration](#anpassung-der-webgui-gen24-konfiguration)
+- [Anpassung der Gen24 Konfiguration](#anpassung-der-gen24-konfiguration)
   - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
   - [Kurzbeschreibung der wichtigsten "INI" Dateien](#kurzbeschreibung-der-wichtigsten-ini-dateien)
   - [Konfiguration der WEBGUI aus config.php](#konfiguration-der-webgui-aus-configphp)
   - [Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots (in Linux Mint)](#erweiterte-sicherung-der-gen24-installation-per-timeshift-snapshots-in-linux-mint)
-- [Weitere TIPPS & TRICKS](#weitere-tipps-tricks)
+- [Weitere TIPPS und TRICKS](#weitere-tipps-und-tricks)
   - [Anpassung von gen24 Crontab Einstellungen](#anpassung-von-gen24-crontab-einstellungen)
   - [Manueller Aufruf von gen24 scripts](#manueller-aufruf-von-gen24-scripts)
-  - [Install Script & GITHUB Update Tipps](#install-script-github-update-tipps)
+  - [Install Script und GitHUB Update Tipps](#install-script-und-github-update-tipps)
     - [MAIN RELEASE (Update per Install_Script)](#main-release-update-per-installscript)
     - [Manueller Minor oder Beta RELEASE Update](#manueller-minor-oder-beta-release-update)
     - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
@@ -26,7 +26,6 @@
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
 
 # Einleitung
 
@@ -62,7 +61,7 @@ Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem 
 - **Optional: Updates durchführen**
     - Main Release via Skript
     - Minor/Beta via Git
-# Installation per GEN24 "Installation-Script"
+# Installation per GEN24 Installation-Script
 
 In Github von Gen24 können wir das Installation-Script von Wiggal herunterladen. 
 ### Per Curl Befehl
@@ -99,7 +98,7 @@ Was macht das Installation Script "install_gen24.sh"
 * legt den GEN24 User samt dem GEN24 Homeverzeichnis an
 * lädt und installiert den Gen24 Code aus github (derzeit immer das **Main Repository**)
 * konfiguriert und aktiviert die crontab Einstellungen im GEN24 User, welche die einzelnen Gen24 Scripta zeitlich über crontab gesteuert, zyklisch aufrufen.
-#### Optional: Anpassung der GEN24 Installationsvariablen:
+#### Anpassung der GEN24 Installationsvariablen
 
 * **USERNAME="gen24"**  eigener User Name & Berechtigung für Gen24
 * **PASSWORD="gen24"** User Passwort für "gen24", wobei das Default passwort unbedingt geändert werden sollte
@@ -164,7 +163,7 @@ crontab -l
 ```
 
 ![Pasted image 20251112094126.png](images/Pasted%20image%2020251112094126.png)
-# Anpassung der WebGUI & Gen24 Konfiguration
+# Anpassung der Gen24 Konfiguration
 
 Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt im WEBGUI erfolgen kann. Dieses schreibt die Konfigurationsparameter in die jeweilige Datei *.ini* wo aus Sicherheitsgründen zur Editierung ein  Passwort benötigt wird.
 ## Kurzbeschreibung des Konfig-Konzeptes
@@ -229,7 +228,7 @@ So könnte dann die Backup-Snapshot Methode bei Änderungen von Gen24 oder dem L
 
 ![Pasted image 20251112084344.png](images/Pasted%20image%2020251112084344.png)
 
-# Weitere TIPPS & TRICKS
+# Weitere TIPPS und TRICKS
 
 ## Anpassung von gen24 Crontab Einstellungen
 
@@ -260,7 +259,7 @@ Hinweis:
 * Im "logging" Modus werden keine Steuer-Commandos an den Wechselrichter gesendet
 * Im "schreiben" Modus sendet das Gen24 Script die Steuer-Commandos an den Wechselrichter
 
-## Install Script & GITHUB Update Tipps
+## Install Script und GitHUB Update Tipps
 
 ### MAIN RELEASE (Update per Install_Script)
 
