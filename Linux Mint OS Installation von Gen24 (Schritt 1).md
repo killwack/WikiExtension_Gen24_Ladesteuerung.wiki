@@ -24,6 +24,7 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
+
 # Einleitung
 
 Dies ist die ausführliche Installationsanleitung für Gen24, in der die Linux-Mint-Installation beschrieben wird.
@@ -78,7 +79,7 @@ Warum verwende ich Linux Mint:
 3) Einrichtung von ssh, Remotedesktop & user admin Umgebung
 4) Installation von Gen24 & nötige Vorbereitung
 # Notwendige Vorbereitungen
-### Empfohlene VM Einstellungen während der Installation:
+### Empfohlene VM Einstellungen zur Installation:
 
 Hauptspeicher der VM: 4096 MB oder höher
 CPU Kern-Anzahl:  mind. 4 oder höher 
