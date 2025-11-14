@@ -6,28 +6,26 @@
 - [Installation per GEN24 "Installation-Script"](#installation-per-gen24-installation-script)
     - [Per Curl Befehl:](#per-curl-befehl)
     - [Oder manuell als Download:](#oder-manuell-als-download)
-  - [Zu treffende Individualisierung (Gen24 User; Passwort ...)](#zu-treffende-individualisierung-gen24-user-passwort)
+  - [Vorbereitung individueller Einstellungen](#vorbereitung-individueller-einstellungen)
       - [Optional: Anpassung der GEN24 Installationsvariablen:](#optional-anpassung-der-gen24-installationsvariablen)
-- [Erster Zugriff auf das GEN24 WebGUI:](#erster-zugriff-auf-das-gen24-webgui)
+- [Erster Zugriff auf das GEN24 WebGUI](#erster-zugriff-auf-das-gen24-webgui)
   - [Testen der angelegten Cronjobs](#testen-der-angelegten-cronjobs)
 - [Anpassung der WebGUI & Gen24 Konfiguration](#anpassung-der-webgui-gen24-konfiguration)
   - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
-  - [Kurzbeschreibung der wichtigsten "INI" Dateien:](#kurzbeschreibung-der-wichtigsten-ini-dateien)
+  - [Kurzbeschreibung der wichtigsten "INI" Dateien](#kurzbeschreibung-der-wichtigsten-ini-dateien)
   - [Konfiguration der WEBGUI aus config.php](#konfiguration-der-webgui-aus-configphp)
   - [Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots (in Linux Mint)](#erweiterte-sicherung-der-gen24-installation-per-timeshift-snapshots-in-linux-mint)
-- [Weitere TIPPS & TRICKS:](#weitere-tipps-tricks)
+- [Weitere TIPPS & TRICKS](#weitere-tipps-tricks)
   - [Anpassung von gen24 Crontab Einstellungen](#anpassung-von-gen24-crontab-einstellungen)
-  - [Manueller Aufruf von gen24 scripts.](#manueller-aufruf-von-gen24-scripts)
-  - [Install Script & GITHUB Update Tipps:](#install-script-github-update-tipps)
+  - [Manueller Aufruf von gen24 scripts](#manueller-aufruf-von-gen24-scripts)
+  - [Install Script & GITHUB Update Tipps](#install-script-github-update-tipps)
     - [MAIN RELEASE (Update per Install_Script)](#main-release-update-per-installscript)
-    - [Minor oder Beta RELEASE Update (Manuell, per git Befehle)](#minor-oder-beta-release-update-manuell-per-git-befehle)
+    - [Manueller Minor oder Beta RELEASE Update](#manueller-minor-oder-beta-release-update)
     - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
-
 
 # Einleitung
 
@@ -87,7 +85,7 @@ Danach laden wir uns das aktuellste install_gen24.sh script (Main Repository emp
 ![Bild](images/Pasted_image_20251030102105.png)
 
 Danach sollte es im home user Verzeichnis vom Admin User "pvadmin" unter "Downloads" verfügbar sein.
-## Zu treffende Individualisierung (Gen24 User; Passwort ...)
+## Vorbereitung individueller Einstellungen
 
 Wenn man den im Skript vordefinierten "gen24" USER, dessen Passwort ändern möchte, ist dies vor dem Scriptstart noch über den nano editor anzupassen.
 
@@ -141,7 +139,7 @@ Der erfolgreiche Abschluss der Installation wird danach angezeigt.
 
 ![Bild](images/Pasted_image_20251030102139.png)
 
-# Erster Zugriff auf das GEN24 WebGUI:
+# Erster Zugriff auf das GEN24 WebGUI
 
 Gehen wir direkt auf die IP Adresse des oben eingerichteten GEN24 Clients (bei mir http://10.10.10.6) sollte der Apache2 Server bereits erreichbar sein, und die Default Page anzeigen:
 
@@ -177,7 +175,7 @@ Damit die lokale, individuelle Konfiguration leicht nachgezogen werden kann, und
 Alle Konfigurationsdateien liegen immer im Unterverzeichnis CONFIG von Gen24
 
 ![Bild](images/Pasted_image_20251030102214.png)
-## Kurzbeschreibung der wichtigsten "INI" Dateien:
+## Kurzbeschreibung der wichtigsten "INI" Dateien
 
 * ***weather:** Konfiguration der Wetterdaten Abfrage & Quellen 
 * ***charge:** Konfiguration des Lade & Entladeverhaltens 
@@ -230,7 +228,7 @@ So könnte dann die Backup-Snapshot Methode bei Änderungen von Gen24 oder dem L
 
 ![Pasted image 20251112084344.png](images/Pasted%20image%2020251112084344.png)
 
-# Weitere TIPPS & TRICKS:
+# Weitere TIPPS & TRICKS
 
 ## Anpassung von gen24 Crontab Einstellungen
 
@@ -249,7 +247,7 @@ Ein erneutes Anzeigen der aktivierten Crontab Einträge erfolgt mit
 crontab -l
 ``` 
 
-## Manueller Aufruf von gen24 scripts.
+## Manueller Aufruf von gen24 scripts
 
 Für Testzwecke ist es nach Konfigurationsänderungen oft hilfreich, die GEN24 script manuell aufzurufen, um nicht auf die Zyklen der contrab Aufrufe warten zu müssen. Hier einfach den "absoluten" Pfad des gewünschten Scripts als gen24 user aufrufen:
 
@@ -261,12 +259,12 @@ Hinweis:
 * Im "logging" Modus werden keine Steuer-Commandos an den Wechselrichter gesendet
 * Im "schreiben" Modus sendet das Gen24 Script die Steuer-Commandos an den Wechselrichter
 
-## Install Script & GITHUB Update Tipps:
+## Install Script & GITHUB Update Tipps
 
 ### MAIN RELEASE (Update per Install_Script)
 
 Sobald eine Änderung im Main Repository stattfindet (MAIN RELEASE), kann dies über den erneuten Aufruf des "install scripts" erfolgen. 
-### Minor oder Beta RELEASE Update (Manuell, per git Befehle)
+### Manueller Minor oder Beta RELEASE Update 
 
 Sollte ein Update auf eine "Minor / Beta" Version nötig sein, welche noch nicht im MAIN Repository liegt, kann das Update manuell erfolgen. 
 

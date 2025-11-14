@@ -14,19 +14,15 @@
   - [Einrichten einer statischen IP Adresse](#einrichten-einer-statischen-ip-adresse)
   - [SSH Zugriff aktivieren](#ssh-zugriff-aktivieren)
   - [Linux Mint OS Update](#linux-mint-os-update)
-  - [KVM Treiber Installation: (optional)](#kvm-treiber-installation-optional)
-  - [Remote Desktop Installation (optional)](#remote-desktop-installation-optional)
+  - [Optionale KVM Treiber Installation](#optionale-kvm-treiber-installation)
+  - [Optionale Remote Desktop Installation](#optionale-remote-desktop-installation)
     - [Testen der RDP Erreichbarkeit:](#testen-der-rdp-erreichbarkeit)
-  - [Backup wie RESTORE per TimeShift Applikation](#backup-wie-restore-per-timeshift-applikation)
+  - [Tipps zum Backup per TimeShift Applikation](#tipps-zum-backup-per-timeshift-applikation)
 - [Einfaches SAMBA Share zum GEN24 Datei-Zugriff](#einfaches-samba-share-zum-gen24-datei-zugriff)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
-
-
-
 
 # Einleitung
 
@@ -259,7 +255,7 @@ Neustart mit reboot, nachdem das Upgrade durchlaufen wurde.
 sudo reboot
 ```
 
-## KVM Treiber Installation: (optional)
+## Optionale KVM Treiber Installation
 
 Bei QEMU empfiehlt es sich auch die "KVM Treiber" in Linux zu installieren: (optional)
 
@@ -273,7 +269,7 @@ systemctl enable --now qemu-guest-agent
 ```
 
 Hinweis: Es kann sein, das im Zuge der Prozess Einrichtung über systemctl sehr oft zur "Authentication" Einrichtung das pvadmin passwort abgefragt wird. 
-## Remote Desktop Installation (optional)
+## Optionale Remote Desktop Installation
 
 Wenn direkt über den Remote Desktop von u.a. "Windows 11 PRO" ein Fernzugriff erfolgen soll, kann der RDP Programm Zugriff dafür auch eingerichtet werden. Dazu gibt es einige Anleitungen im Internet, wie die folgende:
 
@@ -347,7 +343,7 @@ Bestätigen mit Ja, eventuell gleich eine erneute Anfrage unterbinden
 ![Bild](images/Pasted_image_20251030102021.png)
 
 Danach kann auf den LinuxMint VM per RDP zugegriffen werden.
-## Backup wie RESTORE per TimeShift Applikation
+## Tipps zum Backup per TimeShift Applikation
 
 In diesem Stadium empfiehlt sich nun ein Backup vom derzeitigen Stand der VM. In Linux Mint selbst kann dies über TimeShift erfolgen. Oder man legt einen "Snapshot" über die VM Umgebung der gesamten VM an.
 
