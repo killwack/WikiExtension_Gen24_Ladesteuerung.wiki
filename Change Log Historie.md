@@ -18,6 +18,7 @@
 
 
 
+
 ### Version 0.5
 Screenshot Update aufgrund script Änderungen ab Version 0.4.x
 Ergänzung der Beschreibung von TimeShift Backup um auch das /home/GEN24/ Verzeichnis in das Backup zu inkludieren

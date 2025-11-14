@@ -14,18 +14,18 @@
   - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
   - [Kurzbeschreibung der wichtigsten "INI" Dateien](#kurzbeschreibung-der-wichtigsten-ini-dateien)
   - [Konfiguration der WEBGUI aus config.php](#konfiguration-der-webgui-aus-configphp)
-  - [Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots (in Linux Mint)](#erweiterte-sicherung-der-gen24-installation-per-timeshift-snapshots-in-linux-mint)
+  - [Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots](#erweiterte-sicherung-der-gen24-installation-per-timeshift-snapshots)
 - [Weitere TIPPS und TRICKS](#weitere-tipps-und-tricks)
   - [Anpassung von gen24 Crontab Einstellungen](#anpassung-von-gen24-crontab-einstellungen)
   - [Manueller Aufruf von gen24 scripts](#manueller-aufruf-von-gen24-scripts)
   - [Install Script und GitHUB Update Tipps](#install-script-und-github-update-tipps)
-    - [MAIN RELEASE (Update per Install_Script)](#main-release-update-per-installscript)
-    - [Manueller Minor oder Beta RELEASE Update](#manueller-minor-oder-beta-release-update)
+    - [Manueller RELEASE Update](#manueller-release-update)
     - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
+
 
 # Einleitung
 
@@ -201,7 +201,7 @@ Danach können alle weiteren GEN24 Einstellungen über die WEB-GUI vorgenommen w
 In diesem Beispiel ist die WEBGUI über IP: und Port 2424  http://10.10.10.6:2424 erreichbar.
 
 -------------------------
-## Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots (in Linux Mint)
+## Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots
 
 Sobald die Installation und Konfiguration der Gen24 Ladesteuerung abgeschlossen ist, sollte das TimeShift Backup so erweitert werden, das auch das /home/GEN24 Verzeichnis im Backup eingeschlossen wird.
 
@@ -261,12 +261,9 @@ Hinweis:
 
 ## Install Script und GitHUB Update Tipps
 
-### MAIN RELEASE (Update per Install_Script)
+### Manueller RELEASE Update 
 
-Sobald eine Änderung im Main Repository stattfindet (MAIN RELEASE), kann dies über den erneuten Aufruf des "install scripts" erfolgen. 
-### Manueller Minor oder Beta RELEASE Update 
-
-Sollte ein Update auf eine "Minor / Beta" Version nötig sein, welche noch nicht im MAIN Repository liegt, kann das Update manuell erfolgen. 
+Sollte ein Update auf eine höhere Version nötig sein, kann das Update manuell erfolgen. 
 
 **Hinweis:** Jedes Update von Minor bzw. Beta Releases kann **unbekannte Risiken und Fehler** hervorrufen. So wird empfohlen, IMMER vorher einem Update **ein aktuelles Backup** aller GEN24 Dateien zu ziehen
 (besonders wichtig sind alle SQL Datenbank Dateien, da diese eure gesamte Historie & aktuellsten Prognose Werte beinhalten)
