@@ -8,8 +8,8 @@
 - [TEST Aufzählungspunkte](#test-aufzhlungspunkte)
 - [TEST Aufzählungsnummer](#test-aufzhlungsnummer)
   - [TEST TODO Action Point Format](#test-todo-action-point-format)
-  - [TEST Übliche Textformatierungen](#test-bliche-textformatierungen)
-- [TEST Überschriften (Hierarchie 1 bis 5)](#test-berschriften-hierarchie-1-bis-5)
+  - [TEST LINK FEHLER - Übliche Textformatierungen](#test-link-fehler---bliche-textformatierungen)
+- [TEST LINK Ueberschriften (Hierarchie 1 bis 5)](#test-link-ueberschriften-hierarchie-1-bis-5)
 - [TEST H1](#test-h1)
   - [TEST H2](#test-h2)
     - [Test H3](#test-h3)
@@ -22,25 +22,6 @@
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 # TEST H1 - Nach AUTOGEN TOC - Fülltext
@@ -71,7 +52,7 @@ Text 4
 2. [ ] Text 2
 3. [ ] Text 3
 4. [ ] Text 4
-## TEST Übliche Textformatierungen
+## TEST LINK FEHLER - Übliche Textformatierungen
 
  Text 1  
  *Text 2*  
@@ -83,7 +64,7 @@ Diverse Formatierungen (Code Sample; Math Code & Kommentare)
 `CODE SAMPLE TEST`  
 $MATH CODE SAMPLE TEST$  
 %% COMMENT SAMPLE TEST %%  
-# TEST Überschriften (Hierarchie 1 bis 5)
+# TEST LINK Ueberschriften (Hierarchie 1 bis 5)
 
 # TEST H1
 

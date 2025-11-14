@@ -3,23 +3,23 @@
 <!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
 ## Inhaltsverzeichnis
 - [Einleitung](#einleitung)
-- [Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script"](#installation-der-gen24-ladesteuerung-per-gen24-installation-script)
+- [Installation per GEN24 "Installation-Script"](#installation-per-gen24-installation-script)
     - [Über Curl Befehl:](#ber-curl-befehl)
     - [Oder manuell als Download:](#oder-manuell-als-download)
-  - [Nötige Individualisierung (Gen24 User; Passwort ...)](#ntige-individualisierung-gen24-user-passwort)
+  - [Zu treffende Individualisierung (Gen24 User; Passwort ...)](#zu-treffende-individualisierung-gen24-user-passwort)
       - [Optional: Anpassung der GEN24 Installationsvariablen:](#optional-anpassung-der-gen24-installationsvariablen)
-- [Erster Zugriff auf die GEN24 Ladesteuerung WEBGUI:](#erster-zugriff-auf-die-gen24-ladesteuerung-webgui)
-  - [Nun prüfen wir die angelegten Cronjobs im user gen24](#nun-prfen-wir-die-angelegten-cronjobs-im-user-gen24)
-- [Anpassung der Web GUI & Gen24 Konfiguration](#anpassung-der-web-gui-gen24-konfiguration)
+- [Erster Zugriff auf das GEN24 WebGUI:](#erster-zugriff-auf-das-gen24-webgui)
+  - [Testen der angelegten Cronjobs](#testen-der-angelegten-cronjobs)
+- [Anpassung der WebGUI & Gen24 Konfiguration](#anpassung-der-webgui-gen24-konfiguration)
   - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
   - [Kurzbeschreibung der wichtigsten "INI" Dateien:](#kurzbeschreibung-der-wichtigsten-ini-dateien)
-  - [Konfiguration der WEBGUI über config.php](#konfiguration-der-webgui-ber-configphp)
-  - [Erweiterte Sicherung der GEN24 Installation über TimeShift (in Linux Mint)](#erweiterte-sicherung-der-gen24-installation-ber-timeshift-in-linux-mint)
+  - [Konfiguration der WEBGUI aus config.php](#konfiguration-der-webgui-aus-configphp)
+  - [Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots (in Linux Mint)](#erweiterte-sicherung-der-gen24-installation-per-timeshift-snapshots-in-linux-mint)
 - [Weitere TIPPS & TRICKS:](#weitere-tipps-tricks)
-  - [Änderung von gen24 Crontab Einträgen](#nderung-von-gen24-crontab-eintrgen)
+  - [Anpassung von gen24 Crontab Einstellungen](#anpassung-von-gen24-crontab-einstellungen)
   - [Manueller Aufruf von gen24 scripts.](#manueller-aufruf-von-gen24-scripts)
   - [Install Script & GITHUB Update Tipps:](#install-script-github-update-tipps)
-    - [MAIN RELEASE (Update über Install_Script)](#main-release-update-ber-installscript)
+    - [MAIN RELEASE (Update per Install_Script)](#main-release-update-per-installscript)
     - [Minor oder Beta RELEASE Update (Manuell, per git Befehle)](#minor-oder-beta-release-update-manuell-per-git-befehle)
     - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
 <!-- TOC END -->
@@ -27,14 +27,13 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
-
 # Einleitung
 
 Dieser Abschnitt befasst sich mit der Installation der Gen24 Umgebung in Linux über das von Wiggal erstellte install_gen24.sh Script.
 
 Es soll u.a. auch Einsteigern die leichtere Möglichkeit geben, die Installation der von Wiggal entwickelten "GEN24 Ladesteuerung" einfacher zu meistern.
 
-Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem separaten Wiki Eintrag unter Schritt 1: [[Linux Mint OS Installation für Gen24 (Schritt 1)]] nachgelesen werden.
+Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem separaten Wiki Eintrag unter Schritt 1: [[Linux Mint OS Installation von Gen24 (Schritt 1)]] nachgelesen werden.
 
 Übersicht:
 
@@ -62,7 +61,7 @@ Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem 
 - **Optional: Updates durchführen**
     - Main Release via Skript
     - Minor/Beta via Git
-# Installation der Gen24 Ladesteuerung per GEN24 "Installation-Script"
+# Installation per GEN24 "Installation-Script"
 
 In Github von Gen24 können wir das Installation-Script von Wiggal herunterladen. 
 ### Über Curl Befehl:
@@ -86,7 +85,7 @@ Danach laden wir uns das aktuellste install_gen24.sh script (Main Repository emp
 ![Bild](images/Pasted_image_20251030102105.png)
 
 Danach sollte es im home user Verzeichnis vom Admin User "pvadmin" unter "Downloads" verfügbar sein.
-## Nötige Individualisierung (Gen24 User; Passwort ...)
+## Zu treffende Individualisierung (Gen24 User; Passwort ...)
 
 Wenn man den im Skript vordefinierten "gen24" USER, dessen Passwort ändern möchte, ist dies vor dem Scriptstart noch über den nano editor anzupassen.
 
@@ -140,7 +139,7 @@ Der erfolgreiche Abschluss der Installation wird danach angezeigt.
 
 ![Bild](images/Pasted_image_20251030102139.png)
 
-# Erster Zugriff auf die GEN24 Ladesteuerung WEBGUI:
+# Erster Zugriff auf das GEN24 WebGUI:
 
 Gehen wir direkt auf die IP Adresse des oben eingerichteten GEN24 Clients (bei mir http://10.10.10.6) sollte der Apache2 Server bereits erreichbar sein, und die Default Page anzeigen:
 
@@ -152,7 +151,7 @@ Gehen wir direkt auf die IP Adresse des oben eingerichteten GEN24 Clients (bei m
 
 Im Menü Reiter "config" können wir auch gleich prüfen, welche Version installiert wurde. 
 (aus dem "Main Repository")
-## Nun prüfen wir die angelegten Cronjobs im user gen24
+## Testen der angelegten Cronjobs
 
 * Wechsel auf user gen24 mit
 ```bash 
@@ -164,7 +163,7 @@ crontab -l
 ```
 
 ![Pasted image 20251112094126.png](images/Pasted%20image%2020251112094126.png)
-# Anpassung der Web GUI & Gen24 Konfiguration
+# Anpassung der WebGUI & Gen24 Konfiguration
 
 Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt im WEBGUI erfolgen kann. Dieses schreibt die Konfigurationsparameter in die jeweilige Datei *.ini* wo aus Sicherheitsgründen zur Editierung ein  Passwort benötigt wird.
 ## Kurzbeschreibung des Konfig-Konzeptes
@@ -185,7 +184,7 @@ Alle Konfigurationsdateien liegen immer im Unterverzeichnis CONFIG von Gen24
 * ***winter:** spezielle, zeitabhängige Konfiguration (z.b: nur gültig in Wintermonaten) 
 
 Hinweis: Auf die einzelnen Konfigurationsparameter wird hier nicht genauer eingegangen. Weitere Details sind im GEN24 Github (WIKI, Dokumentation) zu finden.
-## Konfiguration der WEBGUI über config.php
+## Konfiguration der WEBGUI aus config.php
 
 Nun sollten wir noch Anpassungen der WEBGUI vornehmen, welche die Anzeigeparameter & das Passwort zur Änderung aller "INI" Konfig Dateien über das WEBGUI, festlegen.
 
@@ -202,7 +201,7 @@ Danach können alle weiteren GEN24 Einstellungen über die WEB-GUI vorgenommen w
 In diesem Beispiel ist die WEBGUI über IP: und Port 2424  http://10.10.10.6:2424 erreichbar.
 
 -------------------------
-## Erweiterte Sicherung der GEN24 Installation über TimeShift (in Linux Mint)
+## Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots (in Linux Mint)
 
 Sobald die Installation und Konfiguration der Gen24 Ladesteuerung abgeschlossen ist, sollte das TimeShift Backup so erweitert werden, das auch das /home/GEN24 Verzeichnis im Backup eingeschlossen wird.
 
@@ -231,7 +230,7 @@ So könnte dann die Backup-Snapshot Methode bei Änderungen von Gen24 oder dem L
 
 # Weitere TIPPS & TRICKS:
 
-## Änderung von gen24 Crontab Einträgen
+## Anpassung von gen24 Crontab Einstellungen
 
 Falls Änderungen erwünscht sind, erfolgen diese über den Editor nano oder vi, und werden mit dem contab Befehl "-e" aufgerufen.
 
@@ -262,7 +261,7 @@ Hinweis:
 
 ## Install Script & GITHUB Update Tipps:
 
-### MAIN RELEASE (Update über Install_Script)
+### MAIN RELEASE (Update per Install_Script)
 
 Sobald eine Änderung im Main Repository stattfindet (MAIN RELEASE), kann dies über den erneuten Aufruf des "install scripts" erfolgen. 
 ### Minor oder Beta RELEASE Update (Manuell, per git Befehle)
@@ -309,3 +308,4 @@ git pull
 ```
 
 Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
+

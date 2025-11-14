@@ -5,25 +5,24 @@
 - [Einleitung](#einleitung)
 - [Beispiel Umgebung](#beispiel-umgebung)
 - [Welche Themen umfasst diese Anleitung:](#welche-themen-umfasst-diese-anleitung)
-- [Nötige Vorbereitungen](#ntige-vorbereitungen)
+- [Notwendige Vorbereitungen](#notwendige-vorbereitungen)
     - [Empfohlene VM Einstellungen während der Installation:](#empfohlene-vm-einstellungen-whrend-der-installation)
     - [Empfohlene VM Einstellungen im Betrieb](#empfohlene-vm-einstellungen-im-betrieb)
-    - [Weitere spezifische Daten, welche zur Installation nötig sind.:](#weitere-spezifische-daten-welche-zur-installation-ntig-sind)
+    - [Weitere spezifische Daten zur Installation:](#weitere-spezifische-daten-zur-installation)
 - [Linux Mint - OS Basis-Installation in der VM](#linux-mint---os-basis-installation-in-der-vm)
-- [Linux Mint - Optimierung für Gen24 Ladesteuerung](#linux-mint---optimierung-fr-gen24-ladesteuerung)
+- [Linux Mint - Gen24 Vorbereitungsarbeiten](#linux-mint---gen24-vorbereitungsarbeiten)
   - [Einrichten einer statischen IP Adresse](#einrichten-einer-statischen-ip-adresse)
   - [SSH Zugriff aktivieren](#ssh-zugriff-aktivieren)
   - [Linux Mint OS Update](#linux-mint-os-update)
-  - [Bei QEMU empfiehlt es sich auch die "KVM Treiber" in Linux zu installieren: (optional)](#bei-qemu-empfiehlt-es-sich-auch-die-kvm-treiber-in-linux-zu-installieren-optional)
-  - [Remote Desktop Installation für Windows RDP Zugriff (optional)](#remote-desktop-installation-fr-windows-rdp-zugriff-optional)
+  - [KVM Treiber Installation: (optional)](#kvm-treiber-installation-optional)
+  - [Remote Desktop Installation (optional)](#remote-desktop-installation-optional)
     - [Testen der RDP Erreichbarkeit:](#testen-der-rdp-erreichbarkeit)
   - [Backup & RESTORE per TimeShift Applikation](#backup-restore-per-timeshift-applikation)
-- [Einfaches SAMBA Share für GEN24 Zugriff einrichten](#einfaches-samba-share-fr-gen24-zugriff-einrichten)
+- [Einfaches SAMBA Share zum GEN24 Datei-Zugriff](#einfaches-samba-share-zum-gen24-datei-zugriff)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
 
 # Einleitung
 
@@ -78,7 +77,7 @@ Warum verwende ich Linux Mint:
 2) Linux Mint - OS Basis-Installation in der VM
 3) Einrichtung von ssh, Remotedesktop & user admin Umgebung
 4) Installation von Gen24 & nötige Vorbereitung
-# Nötige Vorbereitungen
+# Notwendige Vorbereitungen
 ### Empfohlene VM Einstellungen während der Installation:
 
 Hauptspeicher der VM: 4096 MB oder höher
@@ -103,7 +102,7 @@ Die obigen Werte können auch unterschritten werden, nur benötigt die Installat
 Nach der Installation können zumindest die VM Parameter "Memory und CPU"  stark verringert werden. Für mich reicht beim GEN24LVM (so benannte ich meine VM) im Betrieb locker aus:
 Hauptspeicher der VM: **2048 MB** 
 CPU Kern-Anzahl:  **2** 
-### Weitere spezifische Daten, welche zur Installation nötig sind.:
+### Weitere spezifische Daten zur Installation:
 
 * **IP Adresse vom Fronius Wechselrichter** (WS)
 	* Customer Passwort vom Fronius WS
@@ -174,7 +173,7 @@ Nun erscheint der Welcome Screen, welchen wir erstmals wegklicken können
 
 ![Bild](images/Pasted_image_20251030101851.png)
 
-# Linux Mint - Optimierung für Gen24 Ladesteuerung
+# Linux Mint - Gen24 Vorbereitungsarbeiten
 
 ##  Einrichten einer statischen IP Adresse
 Es wird empfohlen, eine statische IP Adresse einzurichten. Dies einfach über den Netzwerk Tools von Linux Mint umsetzen. Alternativ kann DHCP weiter verwendet werden, wenn der DHCP Server eine statische IP Adresse für den Host "Gen24LVM" vergibt. Das kann bei vielen Heimroutern eingerichtet werden.
@@ -256,7 +255,9 @@ Neustart mit reboot, nachdem das Upgrade durchlaufen wurde.
 sudo reboot
 ```
 
-## Bei QEMU empfiehlt es sich auch die "KVM Treiber" in Linux zu installieren: (optional)
+## KVM Treiber Installation: (optional)
+
+Bei QEMU empfiehlt es sich auch die "KVM Treiber" in Linux zu installieren: (optional)
 
 ```bash 
 apt update && apt -y install qemu-guest-agent
@@ -268,7 +269,7 @@ systemctl enable --now qemu-guest-agent
 ```
 
 Hinweis: Es kann sein, das im Zuge der Prozess Einrichtung über systemctl sehr oft zur "Authentication" Einrichtung das pvadmin passwort abgefragt wird. 
-## Remote Desktop Installation für Windows RDP Zugriff (optional)
+## Remote Desktop Installation (optional)
 
 Wenn direkt über den Remote Desktop von u.a. "Windows 11 PRO" ein Fernzugriff erfolgen soll, kann der RDP Programm Zugriff dafür auch eingerichtet werden. Dazu gibt es einige Anleitungen im Internet, wie die folgende:
 
@@ -370,7 +371,7 @@ Dies über "Settings / SCHEDULER"
 ![Bild](images/Pasted_image_20251030102050.png)
 
 *HINWEIS:* Um auch das GEN24 Homeverzeichnis zu sichern, bedarf es einer weiteren Einstellung welche erst nach Abschluss der GEN24 Installation (Siehe [[Gen24 Installation per Install Script (Schritt 2)]] ) eingerichtet werden kann.
-# Einfaches SAMBA Share für GEN24 Zugriff einrichten
+# Einfaches SAMBA Share zum GEN24 Datei-Zugriff 
 
 Sollten Dateien aus der GEN24 heruntergeladen, direkt über externe Tools (z.B: "notepad++") in Windows editiert oder extern gesichert werden, kann die Einrichtung eines SAMBA Shares durchaus von Vorteil sein. 
 
@@ -384,33 +385,32 @@ Quelle der Anleitung: https://forums.linuxmint.com/viewtopic.php?t=377372
 sudo apt install samba
 ```
 
-Nun SAMBA Passwort für PVAdmin setzen:
+Nun SAMBA Passwort für gen24 setzen:
 ```bash 
-sudo smbpasswd -a pvadmin
+sudo smbpasswd -a gen24
 ```
 ```bash 
-sudo smbpasswd -e pvadmin
+sudo smbpasswd -e gen24
 ```
 
 Danach mit nano die Samba Config Datei wie folgt erweitern:
 
 ```bash 
-nano /etc/samba/smb.conf
+sudo nano /etc/samba/smb.conf
 ```
 
-*HINWEIS:* Bitte entsprechend deiner Konfiguration in der smd.conf Datei anpassen!
+*HINWEIS:* Bitte entsprechend deiner Konfiguration in der smd.conf Datei anpassen! In diesem einfachen Fall wird das Verzeichnis "Downloads" aus dem Home Verzeichnis des users pvadmin freiggegeben
 
 ```ini
-[sharename]
+[Gen24Share]
     comment = GEN24 Ladesteuerung
-    path = /home/pvadmin/GEN24
-    valid users = pvadmin
+    path = /home/GEN24/
+    valid users = gen24
     read only = no
     browseable = yes
     public = no
     writable = yes
 ```
-
 
 Einrichtung & Neustart des SMB Prozesses über:
 
