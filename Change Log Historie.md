@@ -2,6 +2,7 @@
 <!-- TOC START -->
 <!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
 ## Inhaltsverzeichnis
+    - [Version 0.5.2](#version-052)
     - [Version 0.5.1](#version-051)
     - [Version 0.5](#version-05)
     - [Version 0.4](#version-04)
@@ -17,6 +18,9 @@
 
 
 
+
+### Version 0.5.2
+Trennung der Tipps & Tricks aus Kapitel "Schritt 2" in ein eigenes, dediziertes Kapitel
 ### Version 0.5.1
 Fehlerbehebung generierte Links über Vereinfachung der Überschriften wie Entfernen von  Sonderzeichen. 
 ### Version 0.5
