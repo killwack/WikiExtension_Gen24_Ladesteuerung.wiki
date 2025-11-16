@@ -2,6 +2,7 @@
 <!-- TOC START -->
 <!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
 ## Inhaltsverzeichnis
+    - [Version 0.5.1](#version-051)
     - [Version 0.5](#version-05)
     - [Version 0.4](#version-04)
     - [Version 0.3](#version-03)
@@ -12,13 +13,8 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
-
-
-
-
-
-
-
+### Version 0.5.1
+Fehlerbehebung generierte Links über Vereinfachung der Überschriften wie Entfernen von  Sonderzeichen. 
 ### Version 0.5
 Screenshot Update aufgrund script Änderungen ab Version 0.4.x
 Ergänzung der Beschreibung von TimeShift Backup um auch das /home/GEN24/ Verzeichnis in das Backup zu inkludieren
