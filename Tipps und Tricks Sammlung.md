@@ -9,19 +9,21 @@
   - [Install Script und GitHUB Update Tipps](#install-script-und-github-update-tipps)
     - [Manueller RELEASE Update](#manueller-release-update)
     - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
-    - [Weitere git Befehle - unsortiert:](#weitere-git-befehle---unsortiert)
-- [z.B. man möchte auf folgende ID zurücksetzen: 29013b6 (tag: v0.38.8)](#zb-man-mchte-auf-folgende-id-zurcksetzen-29013b6-tag-v0388)
-    - [Beispiel - Gezielter Umstieg auf eine bestimmte Release](#beispiel---gezielter-umstieg-auf-eine-bestimmte-release)
+    - [Weitere sehr interessante git Befehle - unsortiert](#weitere-sehr-interessante-git-befehle---unsortiert)
+  - [Fall-Beispiel - Gezielter Umstieg auf eine bestimmte Release ID](#fall-beispiel---gezielter-umstieg-auf-eine-bestimmte-release-id)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
 
 
+
+
+
+
 # Einleitung
 
 Hier habe ich einige Tipps und Tricks zusammengefasst, welche mit Unterstützung von Wiggal bei einigen Problemsuchen und Lösungen recht hilfreich sein könnten:
-
 
 # Weitere TIPPS und TRICKS
 
@@ -100,16 +102,13 @@ git pull
 ```
 
 Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
-### Weitere git Befehle - unsortiert:
+### Weitere sehr interessante git Befehle - unsortiert
 
 ```
-git checkout main   # auf main wechseln
-		git pull    # main auf aktuellen Stand bringen
-git log --oneline -50 # Die letzten 50 Commits anzeigen, um die Entwickler Historie anzuzeigen
-# z.B. man möchte auf folgende ID zurücksetzen: 29013b6 (tag: v0.38.8)
-git reset --hard 29013b6 # damit ist main auf v0.38.8
+git log --oneline -50 # Die letzten 50 Einträge der Entwickler Historie anzeigen lassen
+git reset --hard 29013b6 # zurücksetzen auf eine bestimmte Release ID
 ```
-### Beispiel - Gezielter Umstieg auf eine bestimmte Release
+## Fall-Beispiel - Gezielter Umstieg auf eine bestimmte Release ID
 
 In diesem Beispiel befindet man sich nicht im main repository, sondern direkt im release pfad 0.38.8, was mit dem befehl git branch und git status angezeigt werden kann. 
 
