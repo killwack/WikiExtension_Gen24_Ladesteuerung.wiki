@@ -14,16 +14,8 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
-
-
-
-
-
-
-
-
 ### Version 0.5.2
-Trennung der Tipps & Tricks aus Kapitel "Schritt 2" in ein eigenes, dediziertes Kapitel
+Trennung der Tipps & Tricks aus Kapitel "Schritt 2" in ein eigenes, dediziertes Kapitel und Beschreibung des neuen Update Features über WebGUI ab Release v.4.0
 ### Version 0.5.1
 Fehlerbehebung generierte Links über Vereinfachung der Überschriften wie Entfernen von  Sonderzeichen. 
 ### Version 0.5
