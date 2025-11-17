@@ -82,7 +82,10 @@ Ebenfalls wird das Ergebnis des Updates im Detail angezeigt:
 
 **Exit Code "0"** gibt uns auch den Hinweis, das der Update Prozess erfolgreich abgeschlossen werden konnte.
 
-![Pasted image 20251117115143.png](images/Pasted%20image%2020251117115143.png)
+Nun können wir über ![Pasted image 20251117115143.png](images/Pasted%20image%2020251117115143.png)
+aus dem Update Prozess aussteigen, und erneut in das Config Menü wechseln.
+
+Dabei wird der aktuelle Release Stand ausgelesen, und wir sehen das wir nun nach dem Update auf v0.40.2 befinden, welche der aktuellste Stand ist (Hinweis "Aktuell" im Bild)
 
 ![Pasted image 20251117083703.png](images/Pasted%20image%2020251117083703.png)
 
