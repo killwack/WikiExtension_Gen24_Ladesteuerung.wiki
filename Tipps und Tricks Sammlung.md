@@ -19,9 +19,6 @@
 <!-- AUTOGENERATE TOC: YES -->
 
 
-
-
-
 # Einleitung
 
 Hier habe ich einige Tipps und Tricks zusammengefasst, welche mit Unterstützung von Wiggal bei einigen Problemsuchen und Lösungen recht hilfreich sein könnten:
@@ -85,7 +82,7 @@ Ebenfalls wird das Ergebnis des Updates im Detail angezeigt:
 
 **Exit Code "0"** gibt uns auch den Hinweis, das der Update Prozess erfolgreich abgeschlossen werden konnte.
 
-Nun können wir über ![Pasted image 20251117083551.png](images/Pasted%20image%2020251117083551.png)erneut in das Config Menü wechseln. Hier sehen wir nun den aktuellen Status der Update Möglichkeiten, wo mit Aktuell angezeigt wird, das wir uns nun auf der letztmöglichen Release aus dem Main Repository befinden.
+![Pasted image 20251117115143.png](images/Pasted%20image%2020251117115143.png)
 
 ![Pasted image 20251117083703.png](images/Pasted%20image%2020251117083703.png)
 
