@@ -6,10 +6,12 @@
 - [Weitere TIPPS und TRICKS](#weitere-tipps-und-tricks)
   - [Anpassung von gen24 Crontab Einstellungen](#anpassung-von-gen24-crontab-einstellungen)
   - [Manueller Aufruf von gen24 scripts](#manueller-aufruf-von-gen24-scripts)
-  - [Install Script und GitHUB Update Tipps](#install-script-und-github-update-tipps)
-    - [Manueller RELEASE Update](#manueller-release-update)
-    - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
-    - [Weitere sehr interessante git Befehle - unsortiert](#weitere-sehr-interessante-git-befehle---unsortiert)
+- [Einfacher Release Update per WebGUI](#einfacher-release-update-per-webgui)
+  - [Update Beschreibung im WebGUI](#update-beschreibung-im-webgui)
+  - [Das neue Update Log File](#das-neue-update-log-file)
+- [Manueller Update oder Downgrade auf bestimmte Releases](#manueller-update-oder-downgrade-auf-bestimmte-releases)
+  - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
+  - [Weitere sehr interessante git Befehle - unsortiert](#weitere-sehr-interessante-git-befehle---unsortiert)
   - [Fall-Beispiel - Gezielter Umstieg auf eine bestimmte Release ID](#fall-beispiel---gezielter-umstieg-auf-eine-bestimmte-release-id)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
@@ -17,16 +19,9 @@
 <!-- AUTOGENERATE TOC: YES -->
 
 
-
-
-
-
-
-
 # Einleitung
 
 Hier habe ich einige Tipps und Tricks zusammengefasst, welche mit Unterstützung von Wiggal bei einigen Problemsuchen und Lösungen recht hilfreich sein könnten:
-
 # Weitere TIPPS und TRICKS
 
 ## Anpassung von gen24 Crontab Einstellungen
@@ -57,12 +52,52 @@ Beispiel:
 Hinweis: 
 * Im "logging" Modus werden keine Steuer-Commandos an den Wechselrichter gesendet
 * Im "schreiben" Modus sendet das Gen24 Script die Steuer-Commandos an den Wechselrichter
+# Einfacher Release Update per WebGUI
+## Update Beschreibung im WebGUI
 
-## Install Script und GitHUB Update Tipps
+Ab Version 0.4 wurde GEN24 um eine Update Methode ergänzt. Mit dem Vorteil, das im WebGUI unter Config:
 
-### Manueller RELEASE Update 
+* zur bestehenden Version, die neuere im Main Stream veröffentlichte Version angezeigt wird
+* Der Update Prozess darin auch angestoßen werden kann
+* Ein Hinweis erfolgt, sollte der Update Änderungen in den ini Files ergeben, welche manuell zu prüfen sind
+* Die Ergebnismeldung des Updates als Bericht online angezeigt wird, und zusätzlich in ein neues Updates.log File im Homeverzeichnis von Gen24 geschrieben wird.
 
-Sollte ein Update auf eine höhere Version nötig sein, kann das Update manuell erfolgen. 
+Das Update kann im Config Bereich vom WebGUI gestartet werden. 
+
+In diesem Beispiel wird nun angezeigt, das ein Update von Version v.0.38.8 auf Version v0.40.2 möglich wäre:
+
+![Pasted image 20251117082715.png](images/Pasted%20image%2020251117082715.png)
+
+Mit drücken auf 
+![Pasted image 20251117082833.png](images/Pasted%20image%2020251117082833.png)
+wird der Update Prozess gestartet, wo folgender Hinweis im Falle einer ini Änderung angezeigt wird:
+
+![Pasted image 20251117083105.png](images/Pasted%20image%2020251117083105.png)
+
+In diesem Fallbeispiel gibt es im **default.ini** wie im **config.php** eine Anpassung, welche kontrolliert werden sollte. 
+
+Ebenfalls wird das Ergebnis des Updates im Detail angezeigt:
+
+![Pasted image 20251117083415.png](images/Pasted%20image%2020251117083415.png)
+
+**Exit Code "0"** gibt uns auch den Hinweis, das der Update Prozess erfolgreich abgeschlossen werden konnte.
+
+![Pasted image 20251117083551.png](images/Pasted%20image%2020251117083551.png)
+
+![Pasted image 20251117083703.png](images/Pasted%20image%2020251117083703.png)
+
+## Das neue Update Log File
+
+Mit dem neuen Feature des WebGUI Updates wurde auch ein neues Logfile eingeführt, wo die Update Historie auslesbar ist. Dies kann ebenfals wie das Crontab Log File, nun im WebGUI "Logs Menü" heruntergeladen und ausgelesen werden.
+
+![Pasted image 20251117083939.png](images/Pasted%20image%2020251117083939.png)
+
+Das neue Log file wird im Heimverzeichnis von GEN24 abgelegt:
+
+![Pasted image 20251117084157.png](images/Pasted%20image%2020251117084157.png)
+# Manueller Update oder Downgrade auf bestimmte Releases
+
+Sollte ein Update oder ein Downgrade auf eine höhere oder niedrigere Version benötigt werden, kann dies über git Befehle auch manuell erfolgen. 
 
 **Hinweis:** Jedes Update von Minor bzw. Beta Releases kann **unbekannte Risiken und Fehler** hervorrufen. So wird empfohlen, IMMER vorher einem Update **ein aktuelles Backup** aller GEN24 Dateien zu ziehen
 (besonders wichtig sind alle SQL Datenbank Dateien, da diese eure gesamte Historie & aktuellsten Prognose Werte beinhalten)
@@ -81,7 +116,7 @@ Die wichtigsten git Befehle sind dabei:
 * ```git pull``` Zieht den "geänderten Code" aus der zuvor "aus-gecheckten" REPO
 
 Tipp: Dateien die zukünftig nicht mehr überschrieben werden sollen (z.B. weatherData.sqlite) könnten in die Datei .gitignore aufgenommen werden.
-### BEISPIEL: Update von 0.38.7 auf 0.38.8
+## BEISPIEL: Update von 0.38.7 auf 0.38.8
 
 1) Wechsel in das Gen24 Verzeichnis.
 2) Prüfen der aktuellen Version mit 
@@ -104,7 +139,7 @@ git pull
 ```
 
 Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
-### Weitere sehr interessante git Befehle - unsortiert
+## Weitere sehr interessante git Befehle - unsortiert
 
 ```
 git log --oneline -50 # Die letzten 50 Einträge der Entwickler Historie anzeigen lassen
