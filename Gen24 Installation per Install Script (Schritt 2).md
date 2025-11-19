@@ -13,18 +13,12 @@
 - [Anpassung der Gen24 Konfiguration](#anpassung-der-gen24-konfiguration)
   - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
   - [Kurzbeschreibung der wichtigsten "INI" Dateien](#kurzbeschreibung-der-wichtigsten-ini-dateien)
-  - [Konfiguration der WEBGUI aus config.php](#konfiguration-der-webgui-aus-configphp)
+  - [Konfiguration der WEBGUI aus config.ini](#konfiguration-der-webgui-aus-configini)
   - [Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots](#erweiterte-sicherung-der-gen24-installation-per-timeshift-snapshots)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
-
-
-
-
-
 
 
 # Einleitung
@@ -57,7 +51,7 @@ Wie eine Linux Umgebung vorbereitet wird, und was dazu nötig ist kann in einem 
 - **Cronjobs prüfen**
     
 - **WebGUI & Konfiguration anpassen**
-    - INI-Dateien & config.php bearbeiten
+    - INI-Dateien & config.ini bearbeiten
 - **Optional: Updates durchführen**
     - Main Release via Skript
     - Minor/Beta via Git
@@ -117,9 +111,15 @@ Danach die Berechtigung des install scripts abändern, um dass script startbar z
 chmod 755 ./install_gen24.sh
 ```
 
-Danach das script mit ./install_gen24.sh starten und die Angaben im script folgen
+Nun das script mit ./install_gen24.sh starten und die Angaben im script folgen
 
 ![Bild](images/Pasted_image_20251030102123.png)
+
+Alternativ: 
+Folgender Aufruf benötigt keine Auführrechte  
+```
+source spo.sh
+```
 
 Nun werden die entsprechenden Python / PHP Pakete aus Debian / Ubuntu (bei Linux Mint) oder alternativen Linux Derivaten heruntergeladen. 
 
@@ -170,7 +170,9 @@ Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt 
 
 Die jeweiligen *NAME.ini Dateien* beinhalten immer die Default Werte. Dessen Aufbau ändern sich sehr häufig im Laufe der GEN24 Weiterentwicklung.
 
-Damit die lokale, individuelle Konfiguration leicht nachgezogen werden kann, und nicht im Zuge eines Updates überschrieben wird , wird die Konfiguration in jenen Dateien mit der Endung *NAME_priv.ini Datei* geschrieben.
+Damit die lokale, individuelle Konfiguration jener verwendeter Funktionen leicht nachgezogen werden kann, und nicht im Zuge eines Updates überschrieben wird , wird die Konfiguration in jenen Dateien mit der Endung *NAME_priv.ini Datei* geschrieben.
+
+Variablen, welche keiner Anpassung bedürfen, da z.B. die Funktion nicht verwendet wird, oder mit den Standardwerten betrieben werden kann, müssen nicht zwingend in die *NAME_priv.ini Datei* übernommen werden.
 
 Alle Konfigurationsdateien liegen immer im Unterverzeichnis CONFIG von Gen24
 
@@ -184,11 +186,11 @@ Alle Konfigurationsdateien liegen immer im Unterverzeichnis CONFIG von Gen24
 * ***winter:** spezielle, zeitabhängige Konfiguration (z.b: nur gültig in Wintermonaten) 
 
 Hinweis: Auf die einzelnen Konfigurationsparameter wird hier nicht genauer eingegangen. Weitere Details sind im GEN24 Github (WIKI, Dokumentation) zu finden.
-## Konfiguration der WEBGUI aus config.php
+## Konfiguration der WEBGUI aus config.ini
 
 Nun sollten wir noch Anpassungen der WEBGUI vornehmen, welche die Anzeigeparameter & das Passwort zur Änderung aller "INI" Konfig Dateien über das WEBGUI, festlegen.
 
-Die wichtigsten Parameter im config.php, welches im Unterverzeichnis "html" liegt sind:
+Die wichtigsten Parameter im config.ini, welches im Unterverzeichnis "html" liegt sind:
 
 * $PV_Leistung_KWp = 11.4; Bitte hier die korrekte PV Leistung eintragen. In meinem Fall 7.12  
 * $Faktor_PVLeistung_Prognose = 1.00;

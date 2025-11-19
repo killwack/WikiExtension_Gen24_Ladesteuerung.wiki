@@ -10,13 +10,13 @@
   - [Update Beschreibung im WebGUI](#update-beschreibung-im-webgui)
   - [Das neue Update Log File](#das-neue-update-log-file)
 - [Manueller Update oder Downgrade auf bestimmte Releases](#manueller-update-oder-downgrade-auf-bestimmte-releases)
-  - [BEISPIEL: Update von 0.38.7 auf 0.38.8](#beispiel-update-von-0387-auf-0388)
   - [Weitere sehr interessante git Befehle - unsortiert](#weitere-sehr-interessante-git-befehle---unsortiert)
   - [Fall-Beispiel - Gezielter Umstieg auf eine bestimmte Release ID](#fall-beispiel---gezielter-umstieg-auf-eine-bestimmte-release-id)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
+
 
 
 # Einleitung
@@ -43,15 +43,18 @@ crontab -l
 
 ## Manueller Aufruf von gen24 scripts
 
-Für Testzwecke ist es nach Konfigurationsänderungen oft hilfreich, die GEN24 script manuell aufzurufen, um nicht auf die Zyklen der contrab Aufrufe warten zu müssen. Hier einfach den "absoluten" Pfad des gewünschten Scripts als gen24 user aufrufen:
+Für Testzwecke ist es nach Konfigurationsänderungen oft hilfreich, die GEN24 script manuell aufzurufen, um nicht auf die Zyklen der contrab Aufrufe warten zu müssen. 
 
-Beispiel: 
-* /home/GEN24/start_PythonScript.sh EnergyController.py logging  
-* /home/GEN24/start_PythonScript.sh EnergyController.py schreiben 
+Hier einfach als gen24 ins HOME-Verzeichnis wechseln und das gewünschte Script mit Python ausführen, dadurch werden die Ausgaben direkt im Terminal ausgegeben.
 
-Hinweis: 
-* Im "logging" Modus werden keine Steuer-Commandos an den Wechselrichter gesendet
-* Im "schreiben" Modus sendet das Gen24 Script die Steuer-Commandos an den Wechselrichter
+- python EnergyController.py
+- python EnergyController.py logging
+
+Hinweis:
+
+- Ohne Parameter wird weder das Logging noch auf den Wechselrichter geschrieben.
+- Mit dem Parameter "logging" wird nur das Logging in PV_Daten.sqlite geschrieben, an den Wechselrichter wird nicht geschrieben.
+- Im "schreiben" Modus schreibt das Gen24 Script das Logging und sendet die Steuer-Commandos an den Wechselrichter
 # Einfacher Release Update per WebGUI
 ## Update Beschreibung im WebGUI
 
@@ -100,48 +103,54 @@ Das neue Log file wird im Heimverzeichnis von GEN24 abgelegt:
 ![Pasted image 20251117084157.png](images/Pasted%20image%2020251117084157.png)
 # Manueller Update oder Downgrade auf bestimmte Releases
 
-Sollte ein Update oder ein Downgrade auf eine höhere oder niedrigere Version benötigt werden, kann dies über git Befehle auch manuell erfolgen. 
+Wenn ein Update oder Downgrade auf eine höhere oder niedrigere Version nötig ist, kann dies auch manuell über Git-Befehle durchgeführt werden. 
 
-**Hinweis:** Jedes Update von Minor bzw. Beta Releases kann **unbekannte Risiken und Fehler** hervorrufen. So wird empfohlen, IMMER vorher einem Update **ein aktuelles Backup** aller GEN24 Dateien zu ziehen
+Bei Git werden die Dateien dabei nicht dauerhaft überschrieben – man wechselt lediglich in eine andere Version des Projekts (Version-Tag) und kannst jederzeit wieder zu einer früheren oder späteren Version zurückkehren. Genau das ist der Vorteil der Versionsverwaltung mit Git (z. B. über GitHub)
+
+**Hinweis:** Jedes Update von Minor bzw. Beta Releases kann dennoch **unbekannte Risiken und Fehler** hervorrufen. So wird empfohlen, IMMER vor einem Update **ein aktuelles Backup** aller GEN24 Dateien zu ziehen.
 (besonders wichtig sind alle SQL Datenbank Dateien, da diese eure gesamte Historie & aktuellsten Prognose Werte beinhalten)
+
+Mit dem git status befehl werden auch jene Dateien aufgelistet, welche nicht über Github verwaltet (getracket) werden:
+
+Das sind im typischen Fall alle 
+
+* alle privaten priv.ini Konfigurationsdateien
+* alle .sqlite datenbank dateien
+* alle automatisch beim Konfig-Update über WebGUI generierten Backup Dateien .sic
+
+![Pasted image 20251119075558.png](images/Pasted%20image%2020251119075558.png)
 
 Über User Gen24, in das Verzeichnis /home/GEN24 gehen
 ```bash
 cd /home/GEN24
 ```
 
+**Hinweis:**
+
+Ein **Branch** (Entwicklungszweig) ist eine eigene Arbeitslinie im Projekt, in der man Änderungen ausprobieren kann, ohne den Hauptstand zu verändern. Der **main-Branch** (Hauptzweig) ist dieser Hauptstand. Wenn ein Branch **gemergt** wird (d. h. seine Änderungen werden in den main-Branch übernommen), verschwindet er online. Auf dem lokalen Computer bleibt er aber bestehen, bis er vom Entwickler selbst löscht wird.
+
+Ein **Commit** ist ein gespeicherter Projetzustand („Zwischenschritt“) deines Projekts – also eine Version, in der die Änderungen festgehalten werden.
+
+Ein Tag (Release-Tag, z. B. v0.38.8) ist eine markierte Version
+
 Die wichtigsten git Befehle sind dabei:
 
-* ```git status``` Anzeige der aktuellen REPO über den Befehl status
-* ```git fetch```   zeigt alle verfügbaren REPOs an
-* ```git checkout v0.38.8``` wechselt in diesem Beispiel auf die REPO Version v.0.38.8
-* ```git checkout main``` wechselt auf die "MAIN" Repo von Gen24
-* ```git pull``` Zieht den "geänderten Code" aus der zuvor "aus-gecheckten" REPO
+* `git status` zeigt den aktuellen **Branch** und den Status deiner Änderungen an.
+* `git branch -a` zeigt alle verfügbaren lokalen und entfernten Branches an.
+
+* `git fetch` lädt neue Informationen über alle **verfügbaren Branches** vom Server.
+    
+- `git checkout v0.38.8` wechselt in den Commit, auf den der **Version-Tag v0.38.8** zeigt.
+    
+- `git checkout main` wechselt zurück in den **Haupt-Branch** (_main_).
+    
+- `git pull` lädt den **aktuellen Stand des Codes** aus dem zuvor ausgewählten Branch und aktualisiert deine lokale Kopie.
+
+- `git log --oneline --decorate --graph -10` zeigt die **letzten 10 Commits** kompakt mit Markierungen und grafischem Verlauf an.
+    
+- `git reset --hard 29013b6` setzt dein Projekt **hart** auf den Commit _29013b6_ zurück – alle lokalen Änderungen gehen dabei verloren.
 
 Tipp: Dateien die zukünftig nicht mehr überschrieben werden sollen (z.B. weatherData.sqlite) könnten in die Datei .gitignore aufgenommen werden.
-## BEISPIEL: Update von 0.38.7 auf 0.38.8
-
-1) Wechsel in das Gen24 Verzeichnis.
-2) Prüfen der aktuellen Version mit 
-```bash 
-git status
-``` 
-
-![Bild](images/Pasted_image_20251030102240.png)
-
-3) "Auschecken" in die gewünschte Version 0.38.8 mit 
-```bash 
-git checkout v0.38.8
-``` 
-
-![Bild](images/Pasted_image_20251030102244.png)
-
-4) Update des Codes mit 
-```bash 
-git pull
-```
-
-Danach werden die Code Änderungen aus der Nachfolgerversion "0.38.8" gezogen, und überschrieben.
 ## Weitere sehr interessante git Befehle - unsortiert
 
 ```
@@ -150,54 +159,54 @@ git reset --hard 29013b6 # zurücksetzen auf eine bestimmte Release ID
 ```
 ## Fall-Beispiel - Gezielter Umstieg auf eine bestimmte Release ID
 
-In diesem Beispiel befindet man sich nicht im main repository, sondern direkt im release pfad 0.38.8, was mit dem befehl git branch und git status angezeigt werden kann. 
+8,In diesem Beispiel befindet man befindet sich nicht im main-Branch, sondern auf dem Commit des **Version-Tags v0.38.8** was mit dem befehl git branch und git status angezeigt werden kann. 
 
 Ein Rückstieg kann im Fehlerfall nützlich sein, oder wenn man gezielt auf eine vorherige Version zurück steigen will: 
 
-VORSICHT: Alle vorhandenen Code Dateien im Repository werden damit aber überschrieben. 
-**Hinweis:** Es ist wichtig, vorab dem eine Sicherung über Timeshift, oder manuell vom gesamten /home/GEN24 Verzeichnis zu machen, um bei Problemen Datenverluste vermeiden zu können.
+**Beachte**: Alle vorhandenen Code Dateien im Branch werden auf die jeweilige Datei-Version gehoben, und überschrieben.
+**Hinweis:** Es ist ratsam, vor dem Update eine Sicherung über Timeshift, oder manuell vom gesamten /home/GEN24 Verzeichnis zu machen, um bei Problemen Datenverluste vermeiden zu können.
 
 Einzelschritte:
 
-* Wir wollen in den Main Branch umsteigen, und dort auf release 0.38.8 wechseln.
-* Wir prüfen im Main repository, auf welchem release pfad wir uns grade befinden
-* Führen einen git abgleich auf die release 0.38.8 in main durch.
-* Prüfen die git release danach
+* Wir wollen in den main-Branch wechseln und ihn auf den Commit des **Version-Tags v0.38.8** zurücksetzen
+* Wir prüfen im Main Branch, auf welchem pfad wir uns grade befinden
+* Führen einen git Abgleich auf die Version 0.38.8 in main durch.
+* Prüfen den Status über git
 
 Mit git status prüfen wir nun, wo wir uns gerade befinden
 
 ![Pasted image 20251116094011.png](images/Pasted%20image%2020251116094011.png)
 
-Der * zeigt den aktuellen repository pfad an, wo man sich derzeit befindet:
+Der * zeigt den aktuellen branch an, wo man sich derzeit befindet:
 
 ![Pasted image 20251116094137.png](images/Pasted%20image%2020251116094137.png)
 
-Um nun nach Main zu wechseln, und auf darin auf eine vorherige Release wechseln zu können, muss auf die entsprechende Release ID zurücksetzen werden.
+Um nun nach main zu wechseln, und darin auf eine vorherige Branch wechseln zu können, muss auf die entsprechende TAG ID zurücksetzen werden.
 
-Wir wechseln nun in das main repository mit:
+Wir wechseln nun in das main Branch mit:
 
 ![Pasted image 20251116094643.png](images/Pasted%20image%2020251116094643.png)
 
-Sehen anhand der Ausgabe, das wir im Main nicht am Letztstand der verfügbaren Releases sind. Können dies nochmals verifizieren, indem wir die Entwickler Historie anzeigen lassen: (-10 limitiert auf 10 vorherige releas auflistungen)
+Sehen anhand der Ausgabe, das wir im main nicht am Letztstand der verfügbaren Branches sind. Können dies nochmals verifizieren, indem wir die Entwickler Historie anzeigen lassen: (-10 limitiert auf 10 vorherige releas auflistungen)
 
 ```
 git log --oneline --decorate --graph -10
 ```
 
 **Hinweis:**  Mit obigem Befehl starten wir einen eigenen Anzeige Modus, wo die Historie mit Pfeil auf und Ab bequemer angezeigt werden kann. Der Anzeige Modus kann mit der **Taste "q"** beendet werden.
-Wir suchen nun nach der HEAD Info: In meinem Fall sieht man, das wir uns im main in der release 0.38.6 befinden:
+Wir suchen nun nach der HEAD Info: In meinem Fall sieht man, das wir uns im main auf dem Tag 0.38.6 (c03a2ed) befinden:
 
 ![Pasted image 20251116100304.png](images/Pasted%20image%2020251116100304.png)
 
-Wir wollen nun auf 0.38.8 wechseln. Dazu müssen wir uns den aktuellen code holen (upgraden), und danach von dieser Version wieder auf 0.38.8 zurück steigen (downgraden)
+Wir wollen nun auf 0.38.8 wechseln. Dazu müssen wir uns den aktuellen Entwickler-Stand vom git Server holen, und danach von dieser Version wieder auf 0.38.8 zurück steigen (down-graden)
 
-So bringen wir Main auf den letztgültigen Release-Stand 
-**(VORSICHT - ältere Code Daten werden damit nun überschrieben!)**
+So holen wir den neuesten Stand des **Remote-main-Branches** am Git Server
+**(Hinweis - die "lokale" Arbeitskopie wird auf den aktuellsten Commit Stand zurückgesetzt)**
 ```
 git pull
 ```
 
-Prüfen die version erneut mit 50 commit anzeigen 
+Prüfen die Versionshistorie erneut, limitiert auf die letzten 50 Commit Anzeigen
 ```
 git log --oneline --decorate --graph -50
 ```
@@ -221,6 +230,6 @@ Prüfen erneut über git log den HEAD status:
 
 ![Pasted image 20251116101852.png](images/Pasted%20image%2020251116101852.png)
 
-Zuletzt sollte die Release v0.38.8 auch in der Gen24 WEBGUI unter config angezeigt werden:
+Zuletzt sollte die aktuelle Version v0.38.8 auch in der Gen24 WEBGUI unter config angezeigt werden:
 
 ![Pasted image 20251116102014.png](images/Pasted%20image%2020251116102014.png)
