@@ -12,18 +12,13 @@
   - [Testen der angelegten Cronjobs](#testen-der-angelegten-cronjobs)
 - [Anpassung der Gen24 Konfiguration](#anpassung-der-gen24-konfiguration)
   - [Kurzbeschreibung des Konfig-Konzeptes](#kurzbeschreibung-des-konfig-konzeptes)
-  - [Kurzbeschreibung der wichtigsten "INI" Dateien](#kurzbeschreibung-der-wichtigsten-ini-dateien)
-  - [Konfiguration der WEBGUI aus config.ini](#konfiguration-der-webgui-aus-configini)
+  - [Kurzbeschreibung aller "ini" Konfigurationsdateien](#kurzbeschreibung-aller-ini-konfigurationsdateien)
+  - [Konfiguration der WEBGUI aus config_priv.ini](#konfiguration-der-webgui-aus-configprivini)
   - [Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots](#erweiterte-sicherung-der-gen24-installation-per-timeshift-snapshots)
 <!-- TOC END -->
 <!-- markdownlint-enable -->
 
 <!-- AUTOGENERATE TOC: YES -->
-
-
-
-
-
 
 # Einleitung
 
@@ -169,42 +164,51 @@ crontab -l
 ![Pasted image 20251112094126.png](images/Pasted%20image%2020251112094126.png)
 # Anpassung der Gen24 Konfiguration
 
-Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt im WEBGUI erfolgen kann. Dieses schreibt die Konfigurationsparameter in die jeweilige Datei *.ini* wo aus Sicherheitsgründen zur Editierung ein  Passwort benötigt wird.
+Einer der vielen Vorteile des GEN24 WebGUIs ist, das GEN24 Konfiguration direkt im WEBGUI erfolgen kann. Dieses schreibt die Konfigurationsparameter in die jeweilige Datei *.ini* wo aus Sicherheitsgründen zur Editierung ein Passwort benötigt wird.
 ## Kurzbeschreibung des Konfig-Konzeptes
 
 Die jeweiligen *NAME.ini Dateien* beinhalten immer die Default Werte. Dessen Aufbau ändern sich sehr häufig im Laufe der GEN24 Weiterentwicklung.
 
-Damit die lokale, individuelle Konfiguration jener verwendeter Funktionen leicht nachgezogen werden kann, und nicht im Zuge eines Updates überschrieben wird , wird die Konfiguration in jenen Dateien mit der Endung *NAME_priv.ini Datei* geschrieben.
+Damit die lokale, individuelle Konfiguration jener verwendeter Funktionen leicht nachgezogen werden kann, und nicht im Zuge eines Updates überschrieben wird, wird die Konfiguration von jenen Dateien mit der Endung *NAME_priv.ini Datei* ausgelesen.
+
+*Hinweis*: Eure gesamte "private" Konfiguration kann bequem über das Config Menü im GEN24 WebGUI erfolgen. Diese wird dann direkt in die jeweilige *NAME_priv.ini Datei* geschrieben.
+*VORTEIL*: Bei einem Update der *NAME.ini* Dateien (z.B: dem Format; Hinweisen in der neue Konfig-Parameter im Zuge der GEN24 Weiterentwicklung) werden eure Konfigurationen nie überschrieben.
+
+![Pasted image 20251130085145.png](images/Pasted%20image%2020251130085145.png)
 
 Variablen, welche keiner Anpassung bedürfen, da z.B. die Funktion nicht verwendet wird, oder mit den Standardwerten betrieben werden kann, müssen nicht zwingend in die *NAME_priv.ini Datei* übernommen werden.
 
-Alle Konfigurationsdateien liegen immer im Unterverzeichnis CONFIG von Gen24
+Alle Konfigurationsdateien welche zur Ladesteuerung für GEN24 dienen befinden sich immer im Unterverzeichnis /CONFIG von Gen24, die Einstellungen für die WebGUI im /html Verzeichnis.
 
 ![Bild](images/Pasted_image_20251030102214.png)
-## Kurzbeschreibung der wichtigsten "INI" Dateien
+## Kurzbeschreibung aller "ini" Konfigurationsdateien
 
-* ***weather:** Konfiguration der Wetterdaten Abfrage & Quellen 
-* ***charge:** Konfiguration des Lade & Entladeverhaltens 
-* ***default:** Konfiguration der wichtigsten Umgebungsparameter zur WS Ansteuerung 
-* ***dynprice:** Konfiguration der dynamischen Strompreise & Anfrage Quellen 
-* ***winter:** spezielle, zeitabhängige Konfiguration (z.b: nur gültig in Wintermonaten) 
+* *weather:* Konfiguration der Wetterdaten Abfrage & Quellen 
+* *charge:* Konfiguration des Lade & Entladeverhaltens 
+* *default:* Konfiguration der wichtigsten Umgebungsparameter zur WS Ansteuerung 
+* *dynprice:* Konfiguration der dynamischen Strompreise & Anfrage Quellen 
+* *winter:* spezielle, zeitabhängige Konfiguration (z.b: nur gültig in Wintermonaten)
+* *html/config*: Konfiguration der WebGUI Parameter (u.a. Passwortschutz)
 
-Hinweis: Auf die einzelnen Konfigurationsparameter wird hier nicht genauer eingegangen. Weitere Details sind im GEN24 Github (WIKI, Dokumentation) zu finden.
-## Konfiguration der WEBGUI aus config.ini
+*Hinweis:* Auf die einzelnen Konfigurationsparameter wird hier derzeit nicht genauer eingegangen. Weitere Details sind im GEN24 Github (WIKI, Dokumentation) zu finden.
+## Konfiguration der WEBGUI aus config_priv.ini
 
-Nun sollten wir noch Anpassungen der WEBGUI vornehmen, welche die Anzeigeparameter & das Passwort zur Änderung aller "INI" Konfig Dateien über das WEBGUI, festlegen.
+Nun sollten wir noch Anpassungen der WEBGUI Einstellungen vornehmen, welche die Anzeigeparameter & das Passwort zur Änderung aller "ini" Konfigurationsdateien über das WEBGUI, festlegen.
 
 Die wichtigsten Parameter im config.ini, welches im Unterverzeichnis "html" liegt sind:
 
-* $PV_Leistung_KWp = 11.4; Bitte hier die korrekte PV Leistung eintragen. In meinem Fall 7.12  
-* $Faktor_PVLeistung_Prognose = 1.00;
-* $Diagrammgrenze = 25000;
-* $passwd_configedit = "0815" Das "Default Passwort" sollte auf einen anderen PIN geändert werden
+* *PV_Leistung_KWp* = 11.4 Bitte hier die korrekte PV Leistung eintragen. In meinem Fall 7.12  
+* *Diagrammgrenze = 25000* Auf diesen Wert wird die Höhe des Diagramms beschränkt, falls höhere Werte vorhanden sind.
+* *passwd_configedit* = "0815" Das "Default Passwort" sollte auf einen anderen PIN geändert werden
 
-![Bild](images/Pasted_image_20251030102225.png)
+![Pasted image 20251130085918.png](images/Pasted%20image%2020251130085918.png)
 
-Danach können alle weiteren GEN24 Einstellungen über die WEB-GUI vorgenommen werden.
-In diesem Beispiel ist die WEBGUI über IP: und Port 2424  http://10.10.10.6:2424 erreichbar.
+So sind eurer spezifischen PVA Parameter nun in über das WebGUI im Menü Config einzutragen:
+*Hinweis:* In diesem Beispiel ist die WEBGUI über IP: und Port 2424  http://10.10.10.6:2424 erreichbar.
+
+Beispiel: PVA Leistung bei 7.2 KWp und Default Passwort bei "0815"
+
+![Pasted image 20251130090040.png](images/Pasted%20image%2020251130090040.png)
 
 -------------------------
 ## Erweiterte Sicherung der GEN24 Installation per TimeShift Snapshots

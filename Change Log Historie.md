@@ -2,6 +2,7 @@
 <!-- TOC START -->
 <!-- Hinweis: Die Links im Inhaltsverzeichnis funktionieren nur auf GitHub. -->
 ## Inhaltsverzeichnis
+    - [Version 0.5.3](#version-053)
     - [Version 0.5.2](#version-052)
     - [Version 0.5.1](#version-051)
     - [Version 0.5](#version-05)
@@ -14,17 +15,10 @@
 
 <!-- AUTOGENERATE TOC: YES -->
 
-
-
-
-
-
-
-
-
-
+### Version 0.5.3
+Anpassung von "Gen24 Installation per Install Script (Schritt 2)"auf die neue config.ini Änderung mit [v0.40.4] (https://github.com/wiggal/GEN24_Ladesteuerung/releases/tag/v0.40.4)
 ### Version 0.5.2
-Trennung der Tipps & Tricks aus Kapitel "Schritt 2" in ein eigenes, dediziertes Kapitel und Beschreibung des neuen Update Features über WebGUI ab Release v.4.0
+Trennung der Tipps & Tricks aus Kapitel "Schritt 2" in ein eigenes, dediziertes Kapitel und Beschreibung des neuen Update Features über WebGUI ab Release v0.4.0
 ### Version 0.5.1
 Fehlerbehebung generierte Links über Vereinfachung der Überschriften wie Entfernen von  Sonderzeichen. 
 ### Version 0.5
